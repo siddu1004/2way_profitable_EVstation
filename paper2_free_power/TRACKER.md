@@ -7,6 +7,7 @@ Owners: **S** = Siddu, **A** = Anu sir. Update the status column whenever someth
 |---|---|---|---|
 | 1.1 | Anu sir reviews Recommendation 3 (PM Surya Ghar convergence) | A | Waiting |
 | 1.2 | Note: Rec. 3 relies on Paper 2's subsidy cost (₹1,730–2,000 cr). Keep the numbers consistent across both papers | S | Open |
+| 1.3 | Work through the remaining-20% list in `../paper1_workplace_charging/REMAINING_20.md` (start with A1: ₹8/kWh home tariff vs 200 free units) | S + A | Open |
 
 ## Paper 2 — Economic consequences of 200-unit free power
 | # | Task | Owner | Status |
