@@ -31,5 +31,12 @@ Setup: 200 kWp PV, campus load calibrated so a clear day leaves the draft's 118 
 - The surplus is a **small difference between two large numbers** (PV − campus load), so it's extremely sensitive. **Measure it first** (one year of campus data).
 - Key fact to verify: **what TN actually pays this campus for exported solar.** If it's little or nothing, the business case is much stronger.
 
+### Export value: what we found online (2026-12-21)
+- An institution with a 200 kWp rooftop system falls under **net feed-in** (open to all consumers up to 999 kW; net metering is for domestic consumers only). Exports are **credited at the generic feed-in tariff**, imports debited at the retail tariff.
+- **TNERC Order No. 8 of 2021:** ₹3.61/kWh for 1–10 kW, falling with size to about **₹3.10/kWh** for the larger bands (draft: ₹3.51 for 101–500 kW). Valid to 31 Mar 2023. No newer per-unit rate found; new RE tariff rules for FY 2027-28 are still in draft.
+- A network charge on HT rooftop generation (reported ₹0.83–₹0.96/kWh, unverified, under litigation) applies to generation whether exported or used, so it doesn't change the export-vs-EV choice.
+- **Conclusion:** the export value is likely **≈ ₹3.1–3.5/kWh**, so the model's ₹3 is about right and the 7–9-year scenarios (₹0–1.5) are **unlikely**. Payback stays > 15 years unless the setup changes: higher student tariff (public charging costs more than ₹6), more spare solar (weekends, holidays, more PV), cheaper hardware, or a sponsor pays the CAPEX.
+- Sources: https://mercomindia.com/tamil-nadu-sets-generic-tariff-₹3-61-kwh-for-rooftop-solar-10-kw · https://www.dtnext.in/news/tamilnadu/tnerc-hikes-tariff-for-rooftop-solar-systems · https://renewablewatch.in/2021/08/24/generic-tariff-of-rs-3-99-per-kwh-proposed-for-rooftop-solar-systems-in-tamil-nadu/ · https://www.tnebltd.gov.in/usrp/files/policiesadopted.pdf · https://arantec.in/blog/selling-solar-power-to-tneb/ · https://pwrnxt.in/blog/tamil-nadu-ci-tariff-decoded
+
 ## Caveats
 Synthetic weather and load; idealised socket rotation; assumed tariffs and costs; students' willingness to pay ₹6 assumed. Simulation results, not measurements.
