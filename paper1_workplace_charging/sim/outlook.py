@@ -45,7 +45,8 @@ def validate(cases):
                    for a,lo,hi in zip(v,[-.1,0,.02],[.5,1.5,.15])):
             raise ValueError('Parameter out of range')
 
-def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, policy="fast_math", starts=()):
+def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, policy="fast_math", starts=(),
+             target=.93, fixed_student=None, employee_only=False):
     validate(cases)
     if not 0<start<=ceiling:
         raise ValueError('Expected 0 < initial visits <= ceiling')
@@ -58,16 +59,18 @@ def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, pol
     days=np.repeat(w.WEEKDAY,w.STEPS)
     curves={}
     fixed=[]
+    employee=[]
     for i in range(12):
-        cap,sun,base,e,g,need=d.env(801+i,sockets)
-        assert np.isclose(e/need,.93)
+        cap,sun,base,e,g,need=d.env(801+i,sockets,target=target)
+        assert np.isclose(e/need,target)
+        employee.append((e,6*e-discount*g,g))
         fixed.append(6*e-discount*g-3.3*g-8.5*(e-g)-w.opex(sockets))
         for wk,mask in enumerate([days,~days]):
             a=mask & (base>0) & (cap>0)
             c,s=cap[a],sun[a]
             x=np.unique(np.r_[grid,grid*1.5]) if wk else grid
             demand=x[:,None]*base[a]
-            p=table[d.idx(c,s,demand)]
+            p=table[d.idx(c,s,demand)] if fixed_student is None else fixed_student
             for slope in {v[2] for v in cases.values()}:
                 profit,energy=d.dispatch(p,c,s,demand,slope,3.3)
                 assert (energy<=c+1e-8).all()
@@ -79,6 +82,8 @@ def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, pol
         visits=np.full((paths,15),float(initial))
         for t in range(14):
             visits[:,t+1]=np.minimum(ceiling,visits[:,t]*np.maximum(0,1+growth+shocks[:,t]))
+        if employee_only:
+            visits.fill(0)
         cash=np.array(fixed)[weather]
         for i in range(12):
             ix=weather==i
@@ -87,7 +92,16 @@ def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, pol
         cum=np.cumsum(cash/(1+w.DISC)**np.arange(1,16),axis=1)-w.capex(sockets)
         # Year-end recovery sustained to the end. Keep non-recoveries censored.
         recovery=1+np.max(np.where(cum<0,np.arange(1,16),0),axis=1)
-        results[name]=dict(median_potential_visits_y1_y5_y10_y15=np.round(
+        delivered,fees,solar=np.array(employee)[weather].transpose(2,0,1)
+        df=(1+w.DISC)**-np.arange(1,16,dtype=float)
+        pv_energy=delivered@df
+        avg_price=(fees@df)/pv_energy
+        results[name]=dict(
+            employee_price=round(float(np.median(avg_price)),3),
+            employee_solar_share=round(float(np.median(solar.sum(1)/delivered.sum(1))),4),
+            campus_floor=round(float(np.median(avg_price-cum[:,-1]/pv_energy)),3),
+            annual_savings_per_employee={str(home):round(float(np.median(
+                (home*delivered-fees).mean(1)/25)),2) for home in [0,5,6,8]},median_potential_visits_y1_y5_y10_y15=np.round(
             np.median(visits,axis=0)[[0,4,9,14]],1).tolist(),
             median_NPV_INR=round(float(np.median(cum[:,-1]))),
             by_seven=int((recovery<=7).sum()),
