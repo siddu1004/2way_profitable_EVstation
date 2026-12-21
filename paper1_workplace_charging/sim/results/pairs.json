@@ -1,0 +1,948 @@
+{
+  "forecast_inputs_to_advisors": {
+    "sol": {
+      "slow": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          13.0,
+          18.2,
+          25.5
+        ],
+        "median_NPV_INR": -88292,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "market_proxy": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 68903,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "rapid": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          33.1,
+          80.0,
+          80.0
+        ],
+        "median_NPV_INR": 214381,
+        "by_seven": 68,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 8
+      },
+      "quiet_weekends": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -23402,
+        "by_seven": 0,
+        "positive_paths": 5,
+        "median_discounted_recovery_year": ">15"
+      },
+      "price_sensitive": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -122179,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      }
+    },
+    "luna": {
+      "slow": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          14.6,
+          23.4,
+          37.6
+        ],
+        "median_NPV_INR": -101030,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "market_proxy": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 68903,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "rapid": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          33.1,
+          80.0,
+          80.0
+        ],
+        "median_NPV_INR": 200814,
+        "by_seven": 25,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 8
+      },
+      "quiet_weekends": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          18.0,
+          37.8,
+          79.2
+        ],
+        "median_NPV_INR": -78375,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "price_sensitive": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          22.1,
+          59.5,
+          80.0
+        ],
+        "median_NPV_INR": -125158,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      }
+    }
+  },
+  "comparison": [
+    {
+      "sockets": 8,
+      "discount": 0,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -11823,
+        "by_seven": 0,
+        "positive_paths": 17,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": 33,
+      "seven_successes_at_threshold": 169,
+      "stress_NPV": {
+        "slow": -76242,
+        "market_proxy": -11823,
+        "rapid": 17892,
+        "quiet_weekends": -59493,
+        "price_sensitive": -84087
+      }
+    },
+    {
+      "sockets": 8,
+      "discount": 0,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -7752,
+        "by_seven": 0,
+        "positive_paths": 55,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": 31,
+      "seven_successes_at_threshold": 205,
+      "stress_NPV": {
+        "slow": -75999,
+        "market_proxy": -7752,
+        "rapid": 24410,
+        "quiet_weekends": -58573,
+        "price_sensitive": -94713
+      }
+    },
+    {
+      "sockets": 8,
+      "discount": 0,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -33107,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": null,
+      "seven_successes_at_threshold": null,
+      "stress_NPV": {
+        "slow": -79468,
+        "market_proxy": -33107,
+        "rapid": -13924,
+        "quiet_weekends": -68744,
+        "price_sensitive": -56101
+      }
+    },
+    {
+      "sockets": 8,
+      "discount": 0.5,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -20330,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": 36,
+      "seven_successes_at_threshold": 160,
+      "stress_NPV": {
+        "slow": -84832,
+        "market_proxy": -20330,
+        "rapid": 9306,
+        "quiet_weekends": -67992,
+        "price_sensitive": -92628
+      }
+    },
+    {
+      "sockets": 8,
+      "discount": 0.5,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -16218,
+        "by_seven": 0,
+        "positive_paths": 4,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": 33,
+      "seven_successes_at_threshold": 167,
+      "stress_NPV": {
+        "slow": -84600,
+        "market_proxy": -16218,
+        "rapid": 15919,
+        "quiet_weekends": -67084,
+        "price_sensitive": -103255
+      }
+    },
+    {
+      "sockets": 8,
+      "discount": 0.5,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -41667,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": null,
+      "seven_successes_at_threshold": null,
+      "stress_NPV": {
+        "slow": -88061,
+        "market_proxy": -41667,
+        "rapid": -22522,
+        "quiet_weekends": -77309,
+        "price_sensitive": -64706
+      }
+    },
+    {
+      "sockets": 9,
+      "discount": 0,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 8687,
+        "by_seven": 0,
+        "positive_paths": 256,
+        "median_discounted_recovery_year": 15
+      },
+      "first_start_for_seven": 26,
+      "seven_successes_at_threshold": 161,
+      "stress_NPV": {
+        "slow": -68214,
+        "market_proxy": 8687,
+        "rapid": 45214,
+        "quiet_weekends": -42989,
+        "price_sensitive": -78146
+      }
+    },
+    {
+      "sockets": 9,
+      "discount": 0,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 12555,
+        "by_seven": 0,
+        "positive_paths": 272,
+        "median_discounted_recovery_year": 14
+      },
+      "first_start_for_seven": 25,
+      "seven_successes_at_threshold": 160,
+      "stress_NPV": {
+        "slow": -68130,
+        "market_proxy": 12555,
+        "rapid": 51638,
+        "quiet_weekends": -42221,
+        "price_sensitive": -87061
+      }
+    },
+    {
+      "sockets": 9,
+      "discount": 0,
+      "policy": "tier",
+      "pairs": [
+        "luna/sol"
+      ],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -14447,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": null,
+      "seven_successes_at_threshold": null,
+      "stress_NPV": {
+        "slow": -71614,
+        "market_proxy": -14447,
+        "rapid": 9750,
+        "quiet_weekends": -54010,
+        "price_sensitive": -43405
+      }
+    },
+    {
+      "sockets": 9,
+      "discount": 0.5,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -545,
+        "by_seven": 0,
+        "positive_paths": 145,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": 28,
+      "seven_successes_at_threshold": 173,
+      "stress_NPV": {
+        "slow": -77537,
+        "market_proxy": -545,
+        "rapid": 36042,
+        "quiet_weekends": -52310,
+        "price_sensitive": -87372
+      }
+    },
+    {
+      "sockets": 9,
+      "discount": 0.5,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 3361,
+        "by_seven": 0,
+        "positive_paths": 198,
+        "median_discounted_recovery_year": 15
+      },
+      "first_start_for_seven": 27,
+      "seven_successes_at_threshold": 185,
+      "stress_NPV": {
+        "slow": -77484,
+        "market_proxy": 3361,
+        "rapid": 42394,
+        "quiet_weekends": -51523,
+        "price_sensitive": -96298
+      }
+    },
+    {
+      "sockets": 9,
+      "discount": 0.5,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -23744,
+        "by_seven": 0,
+        "positive_paths": 0,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": null,
+      "seven_successes_at_threshold": null,
+      "stress_NPV": {
+        "slow": -80909,
+        "market_proxy": -23744,
+        "rapid": 495,
+        "quiet_weekends": -63179,
+        "price_sensitive": -52635
+      }
+    },
+    {
+      "sockets": 10,
+      "discount": 0,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 25893,
+        "by_seven": 0,
+        "positive_paths": 298,
+        "median_discounted_recovery_year": 13
+      },
+      "first_start_for_seven": 23,
+      "seven_successes_at_threshold": 157,
+      "stress_NPV": {
+        "slow": -62541,
+        "market_proxy": 25893,
+        "rapid": 69031,
+        "quiet_weekends": -29403,
+        "price_sensitive": -73502
+      }
+    },
+    {
+      "sockets": 10,
+      "discount": 0,
+      "policy": "fast_math",
+      "pairs": [
+        "sol/sol"
+      ],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 29547,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 13
+      },
+      "first_start_for_seven": 23,
+      "seven_successes_at_threshold": 202,
+      "stress_NPV": {
+        "slow": -62572,
+        "market_proxy": 29547,
+        "rapid": 75332,
+        "quiet_weekends": -28713,
+        "price_sensitive": -80444
+      }
+    },
+    {
+      "sockets": 10,
+      "discount": 0,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 1413,
+        "by_seven": 0,
+        "positive_paths": 166,
+        "median_discounted_recovery_year": 15
+      },
+      "first_start_for_seven": 30,
+      "seven_successes_at_threshold": 179,
+      "stress_NPV": {
+        "slow": -66245,
+        "market_proxy": 1413,
+        "rapid": 30713,
+        "quiet_weekends": -41649,
+        "price_sensitive": -33243
+      }
+    },
+    {
+      "sockets": 10,
+      "discount": 0.5,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 16117,
+        "by_seven": 0,
+        "positive_paths": 280,
+        "median_discounted_recovery_year": 14
+      },
+      "first_start_for_seven": 25,
+      "seven_successes_at_threshold": 208,
+      "stress_NPV": {
+        "slow": -72400,
+        "market_proxy": 16117,
+        "rapid": 59292,
+        "quiet_weekends": -39186,
+        "price_sensitive": -83279
+      }
+    },
+    {
+      "sockets": 10,
+      "discount": 0.5,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 19714,
+        "by_seven": 0,
+        "positive_paths": 287,
+        "median_discounted_recovery_year": 14
+      },
+      "first_start_for_seven": 24,
+      "seven_successes_at_threshold": 178,
+      "stress_NPV": {
+        "slow": -72431,
+        "market_proxy": 19714,
+        "rapid": 65587,
+        "quiet_weekends": -38522,
+        "price_sensitive": -90180
+      }
+    },
+    {
+      "sockets": 10,
+      "discount": 0.5,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": -8360,
+        "by_seven": 0,
+        "positive_paths": 40,
+        "median_discounted_recovery_year": ">15"
+      },
+      "first_start_for_seven": 33,
+      "seven_successes_at_threshold": 166,
+      "stress_NPV": {
+        "slow": -75993,
+        "market_proxy": -8360,
+        "rapid": 20877,
+        "quiet_weekends": -51405,
+        "price_sensitive": -42970
+      }
+    },
+    {
+      "sockets": 12,
+      "discount": 0,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 53152,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "first_start_for_seven": 21,
+      "seven_successes_at_threshold": 211,
+      "stress_NPV": {
+        "slow": -55916,
+        "market_proxy": 53152,
+        "rapid": 108901,
+        "quiet_weekends": -7727,
+        "price_sensitive": -67550
+      }
+    },
+    {
+      "sockets": 12,
+      "discount": 0,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 56365,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "first_start_for_seven": 20,
+      "seven_successes_at_threshold": 150,
+      "stress_NPV": {
+        "slow": -56188,
+        "market_proxy": 56365,
+        "rapid": 114551,
+        "quiet_weekends": -7148,
+        "price_sensitive": -68995
+      }
+    },
+    {
+      "sockets": 12,
+      "discount": 0,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 26828,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 13
+      },
+      "first_start_for_seven": 24,
+      "seven_successes_at_threshold": 212,
+      "stress_NPV": {
+        "slow": -60053,
+        "market_proxy": 26828,
+        "rapid": 66478,
+        "quiet_weekends": -22366,
+        "price_sensitive": -17883
+      }
+    },
+    {
+      "sockets": 12,
+      "discount": 0.5,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 42570,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 13
+      },
+      "first_start_for_seven": 22,
+      "seven_successes_at_threshold": 207,
+      "stress_NPV": {
+        "slow": -66445,
+        "market_proxy": 42570,
+        "rapid": 98320,
+        "quiet_weekends": -18245,
+        "price_sensitive": -78103
+      }
+    },
+    {
+      "sockets": 12,
+      "discount": 0.5,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 45847,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "first_start_for_seven": 22,
+      "seven_successes_at_threshold": 221,
+      "stress_NPV": {
+        "slow": -66722,
+        "market_proxy": 45847,
+        "rapid": 104067,
+        "quiet_weekends": -17688,
+        "price_sensitive": -79440
+      }
+    },
+    {
+      "sockets": 12,
+      "discount": 0.5,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 16334,
+        "by_seven": 0,
+        "positive_paths": 283,
+        "median_discounted_recovery_year": 14
+      },
+      "first_start_for_seven": 25,
+      "seven_successes_at_threshold": 163,
+      "stress_NPV": {
+        "slow": -70559,
+        "market_proxy": 16334,
+        "rapid": 55933,
+        "quiet_weekends": -32856,
+        "price_sensitive": -28395
+      }
+    },
+    {
+      "sockets": 15,
+      "discount": 0,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 77285,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "first_start_for_seven": 20,
+      "seven_successes_at_threshold": 208,
+      "stress_NPV": {
+        "slow": -56164,
+        "market_proxy": 77285,
+        "rapid": 148208,
+        "quiet_weekends": 10231,
+        "price_sensitive": -65071
+      }
+    },
+    {
+      "sockets": 15,
+      "discount": 0,
+      "policy": "fast_math",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 79905,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 11
+      },
+      "first_start_for_seven": 20,
+      "seven_successes_at_threshold": 214,
+      "stress_NPV": {
+        "slow": -56725,
+        "market_proxy": 79905,
+        "rapid": 153111,
+        "quiet_weekends": 10619,
+        "price_sensitive": -63128
+      }
+    },
+    {
+      "sockets": 15,
+      "discount": 0,
+      "policy": "tier",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 51317,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "first_start_for_seven": 21,
+      "seven_successes_at_threshold": 152,
+      "stress_NPV": {
+        "slow": -60890,
+        "market_proxy": 51317,
+        "rapid": 105501,
+        "quiet_weekends": -5844,
+        "price_sensitive": -7688
+      }
+    },
+    {
+      "sockets": 15,
+      "discount": 0.5,
+      "policy": "bandit",
+      "pairs": [],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 66310,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "first_start_for_seven": 21,
+      "seven_successes_at_threshold": 213,
+      "stress_NPV": {
+        "slow": -67199,
+        "market_proxy": 66310,
+        "rapid": 137139,
+        "quiet_weekends": -813,
+        "price_sensitive": -76163
+      }
+    },
+    {
+      "sockets": 15,
+      "discount": 0.5,
+      "policy": "fast_math",
+      "pairs": [
+        "sol/luna"
+      ],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 68903,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 12
+      },
+      "first_start_for_seven": 21,
+      "seven_successes_at_threshold": 222,
+      "stress_NPV": {
+        "slow": -67758,
+        "market_proxy": 68903,
+        "rapid": 142040,
+        "quiet_weekends": -437,
+        "price_sensitive": -74195
+      }
+    },
+    {
+      "sockets": 15,
+      "discount": 0.5,
+      "policy": "tier",
+      "pairs": [
+        "luna/luna"
+      ],
+      "reference": {
+        "median_potential_visits_y1_y5_y10_y15": [
+          10.0,
+          21.9,
+          58.7,
+          80.0
+        ],
+        "median_NPV_INR": 40223,
+        "by_seven": 0,
+        "positive_paths": 300,
+        "median_discounted_recovery_year": 13
+      },
+      "first_start_for_seven": 23,
+      "seven_successes_at_threshold": 215,
+      "stress_NPV": {
+        "slow": -71957,
+        "market_proxy": 40223,
+        "rapid": 94347,
+        "quiet_weekends": -16934,
+        "price_sensitive": -18780
+      }
+    }
+  ]
+}
