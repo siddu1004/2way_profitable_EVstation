@@ -1,0 +1,157 @@
+{
+  "draft_year_25_employees": {
+    "delivered_kwh": 6565,
+    "solar_kwh": 2766,
+    "grid_kwh": 3798,
+    "employee_solar_coverage": 1.0,
+    "margin": -6191
+  },
+  "dispatch_25sockets_40students": {
+    "uncontrolled": {
+      "delivered_kwh": 9136,
+      "solar_kwh": 4393,
+      "grid_kwh": 4743,
+      "employee_solar_coverage": 1.0,
+      "margin": -3678
+    },
+    "sawec": {
+      "delivered_kwh": 8442,
+      "solar_kwh": 4576,
+      "grid_kwh": 3866,
+      "employee_solar_coverage": 1.0,
+      "margin": -937
+    },
+    "ffactor": {
+      "delivered_kwh": 8383,
+      "solar_kwh": 4567,
+      "grid_kwh": 3816,
+      "employee_solar_coverage": 1.0,
+      "margin": -839
+    },
+    "bingo": {
+      "delivered_kwh": 4576,
+      "solar_kwh": 4576,
+      "grid_kwh": 0,
+      "employee_solar_coverage": 0.412,
+      "margin": 8728
+    },
+    "bingo_ff": {
+      "delivered_kwh": 4567,
+      "solar_kwh": 4567,
+      "grid_kwh": 0,
+      "employee_solar_coverage": 0.42,
+      "margin": 8701
+    }
+  },
+  "strategies": {
+    "draft": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -249904,
+      "final_sockets_median": 25.0
+    },
+    "bingo": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -173416,
+      "final_sockets_median": 25.0
+    },
+    "bingo+students": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -134627,
+      "final_sockets_median": 25.0
+    },
+    "bingo+students+ffactor": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -134847,
+      "final_sockets_median": 25.0
+    },
+    "big_upfront": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -396687,
+      "final_sockets_median": 65.0
+    },
+    "maccready": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -92214,
+      "final_sockets_median": 15.0
+    },
+    "maccready@export3": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -92214,
+      "final_sockets_median": 15.0
+    },
+    "maccready@export1.5": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -53006,
+      "final_sockets_median": 15.0
+    },
+    "maccready@export0": {
+      "payback_p10": ">15",
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.0,
+      "npv15_median": -13798,
+      "final_sockets_median": 15.0
+    },
+    "maccready+weekends@export3": {
+      "payback_p10": 14.58,
+      "payback_median": ">15",
+      "payback_p90": ">15",
+      "share_paid_back_within_15y": 0.16,
+      "npv15_median": -10597,
+      "final_sockets_median": 15.0
+    },
+    "maccready+weekends@export1.5": {
+      "payback_p10": 8.05,
+      "payback_median": 9.13,
+      "payback_p90": 10.79,
+      "share_paid_back_within_15y": 1.0,
+      "npv15_median": 72519,
+      "final_sockets_median": 25.0
+    },
+    "maccready+weekends@export0": {
+      "payback_p10": 6.23,
+      "payback_median": 7.0,
+      "payback_p90": 8.14,
+      "share_paid_back_within_15y": 1.0,
+      "npv15_median": 171108,
+      "final_sockets_median": 25.0
+    }
+  },
+  "utilisation_curve_simple_payback_25sockets": {
+    "25": 60.53,
+    "35": 39.44,
+    "45": 30.37,
+    "55": 26.17,
+    "65": 22.99,
+    "75": 21.83,
+    "85": 20.79,
+    "95": 20.65,
+    "105": 20.5,
+    "115": 20.51,
+    "125": 20.52
+  }
+}

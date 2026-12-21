@@ -34,5 +34,8 @@ Case: Coimbatore campus, 200 kWp rooftop PV, 25 employee E2Ws, 29.17 kWh/day fle
 14. Get real data from the campus: PV generation, building load, bills, and an employee survey (vehicle, commute, home consumption band).
 15. Write the simulation as reproducible code (Python) in this repo so results can be regenerated.
 
+## Payback work (Sir: bring payback down)
+See `sim/RESULTS.md`: aviation-inspired algorithms (F-factor, bingo fuel, MacCready, wind-triangle) plus structural levers. Best simulated case: ~7–9 years, if weekend charging is added and exported solar is worth ≤ ₹1.5/kWh.
+
 ## Suggested order
 A1 → A2–A5 → B6 (code) → B7–B10 → C12–C14. A1 is the biggest change.
