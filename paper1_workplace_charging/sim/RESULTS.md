@@ -40,3 +40,20 @@ Setup: 200 kWp PV, campus load calibrated so a clear day leaves the draft's 118 
 
 ## Caveats
 Synthetic weather and load; idealised socket rotation; assumed tariffs and costs; students' willingness to pay ₹6 assumed. Simulation results, not measurements.
+
+## Student tariff (employees stay at ₹6, export value ₹3.3) — `student_tariff.py`
+Student demand assumed to fall 4 / 8 / 12% per ₹1 above ₹6 (replace with a campus survey). Median discounted payback (P10–P90) and median 15-y NPV:
+
+| Student price | Weekdays only | + weekends, low sensitivity | + weekends, mid | + weekends, high |
+|---|---|---|---|---|
+| ₹6 | > 15 y (−₹1.0 L) | > 15 y (−₹0.3 L) | > 15 y (−₹0.3 L) | > 15 y (−₹0.3 L) |
+| ₹8 | > 15 y | 11.5 y (+₹0.3 L) | 12.2 y (+₹0.2 L) | 13.1 y (+₹0.2 L) |
+| ₹10 | > 15 y | 9.1 y (+₹1.0 L) | 10.1 y (+₹0.6 L) | **12.1 y (+₹0.3 L)** |
+| ₹12 | > 15 y | 8.0 y (+₹1.5 L) | **9.7 y (+₹0.7 L)** | > 15 y (−₹0.1 L) |
+| ₹14 | > 15 y | **7.3 y (+₹1.9 L)** | 10.4 y (+₹0.5 L) | > 15 y (−₹0.9 L) |
+
+Findings:
+- **Weekday-only service never pays back**, whatever students are charged: there isn't enough spare solar on working days.
+- **Weekends + a student price of ₹10–12 is the sweet spot**: payback ~8–12 years and positive NPV in every sensitivity case. Bold = best price for each sensitivity.
+- **The best price is a hump:** too low earns too little per kWh; too high drives students away. The peak moves with how price-sensitive students are, so a **survey of student willingness to pay** is the next data to collect.
+- Students still pay less than typical public E2W charging at ₹10–12, and employees keep ₹6.

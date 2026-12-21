@@ -111,7 +111,7 @@ WEEKEND_LOAD_FACTOR = 0.4                        # campus load on weekends/holid
 def simulate_year(S, n_opp, policy, weekends=False, seed=7):
     """One year of weekday charging. Returns annual net margin (₹) and energy stats."""
     rng = np.random.default_rng(seed)
-    solar_used = grid_used = delivered = unmet = need_emp = 0.0
+    solar_used = grid_used = delivered = unmet = need_emp = deliv_emp = 0.0
     solar_only = policy.startswith("bingo")
     for kday, workday in zip(WEATHER, WEEKDAY):
         if not workday and not weekends:
@@ -192,9 +192,10 @@ def simulate_year(S, n_opp, policy, weekends=False, seed=7):
             solar_used += sol
             grid_used += total - sol
             delivered += total
+            deliv_emp += e[:ne].sum()
             rem -= e
         unmet += rem[:ne].sum() if solar_only else 0.0
-    return dict(delivered_kwh=round(delivered), solar_kwh=round(solar_used),
+    return dict(delivered_kwh=round(delivered), emp_kwh=round(deliv_emp), solar_kwh=round(solar_used),
                 grid_kwh=round(grid_used), employee_solar_coverage=round(1 - unmet / need_emp, 3))
 
 
@@ -204,18 +205,22 @@ O_GRID = [0, 10, 20, 40, 60, 80, 100]
 CACHE = {}
 
 
-def margin(r, S, opp=None):
+def margin(r, S, opp=None, t_stu=None):
+    """Annual margin; employees pay TARIFF, students pay t_stu (defaults to TARIFF)."""
     opp = OPP_COST if opp is None else opp
-    return TARIFF * r["delivered_kwh"] - opp * r["solar_kwh"] - GRID_COST * r["grid_kwh"] - opex(S)
+    t_stu = TARIFF if t_stu is None else t_stu
+    stu = r["delivered_kwh"] - r["emp_kwh"]
+    return (TARIFF * r["emp_kwh"] + t_stu * stu - opp * r["solar_kwh"]
+            - GRID_COST * r["grid_kwh"] - opex(S))
 
 
-def polar(S, O, policy, weekends=False, opp=None):
+def polar(S, O, policy, weekends=False, opp=None, t_stu=None):
     """Annual margin for S sockets and O daily opportunistic users (interpolated over O)."""
     def at(o):
         key = (S, o, policy, weekends)
         if key not in CACHE:
             CACHE[key] = simulate_year(S, o, policy, weekends)
-        return margin(CACHE[key], S, opp)
+        return margin(CACHE[key], S, opp, t_stu)
     O = float(np.clip(O, 0, O_GRID[-1]))
     hi = next(o for o in O_GRID if o >= O)
     lo = O_GRID[max(0, O_GRID.index(hi) - 1)]
@@ -247,7 +252,7 @@ def finance(capex_by_year, margins):
     return cum[-1], pb
 
 
-def run_strategy(name, path, weekends=False, opp=None):
+def run_strategy(name, path, weekends=False, opp=None, t_stu=None):
     m_crf = DISC / (1 - (1 + DISC) ** -5)        # MacCready setting: 5-year capital recovery
     S_prev, g_hat, o_prev = 0, 0.5, None
     capex_y, margins = [], []
@@ -266,12 +271,12 @@ def run_strategy(name, path, weekends=False, opp=None):
         else:  # maccready (+ bingo + students + ffactor)
             O_fc = 10.0 if o_prev is None else o_prev * (1 + g_hat)
             opts = [s for s in S_GRID if s >= S_prev]
-            S = max(opts, key=lambda s: polar(s, O_fc, "bingo_ff", weekends, opp)
+            S = max(opts, key=lambda s: polar(s, O_fc, "bingo_ff", weekends, opp, t_stu)
                     - m_crf * CAPEX_PER_SOCKET * (s - S_prev)
                     - (m_crf * CAPEX_FIXED if S_prev == 0 else 0))
             O_used, pol = O_true, "bingo_ff"
         capex_y.append(capex(S) if S_prev == 0 else CAPEX_PER_SOCKET * max(0, S - S_prev))
-        margins.append(polar(S, O_used, pol, weekends, opp))
+        margins.append(polar(S, O_used, pol, weekends, opp, t_stu))
         if name == "maccready":                   # wind-triangle drift correction
             if o_prev:
                 g_hat += 0.5 * ((O_true / o_prev - 1) - g_hat)
