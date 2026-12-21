@@ -46,7 +46,8 @@ def validate(cases):
             raise ValueError('Parameter out of range')
 
 def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, policy="fast_math", starts=(),
-             target=.93, fixed_student=None, employee_only=False):
+             target=.93, fixed_student=None, employee_only=False,
+             student_kwh=1.05, annual_net=0., cost_reduction=0., long_stay=False):
     validate(cases)
     if not 0<start<=ceiling:
         raise ValueError('Expected 0 < initial visits <= ceiling')
@@ -65,11 +66,15 @@ def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, pol
         assert np.isclose(e/need,target)
         employee.append((e,6*e-discount*g,g))
         fixed.append(6*e-discount*g-3.3*g-8.5*(e-g)-w.opex(sockets))
+        if long_stay:
+            # Same daily energy, spread over a six-hour parking window.
+            base=base.reshape(365,-1).sum(1)[:,None]*((w.t_grid>=9.5)& (w.t_grid<15.5))/24
+            base=base.ravel()
         for wk,mask in enumerate([days,~days]):
             a=mask & (base>0) & (cap>0)
             c,s=cap[a],sun[a]
             x=np.unique(np.r_[grid,grid*1.5]) if wk else grid
-            demand=x[:,None]*base[a]
+            demand=x[:,None]*base[a]*(student_kwh/1.05)
             p=table[d.idx(c,s,demand)] if fixed_student is None else fixed_student
             for slope in {v[2] for v in cases.values()}:
                 profit,energy=d.dispatch(p,c,s,demand,slope,3.3)
@@ -85,18 +90,26 @@ def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, pol
         if employee_only:
             visits.fill(0)
         cash=np.array(fixed)[weather]
+        cash[:,:7]+=annual_net
         for i in range(12):
             ix=weather==i
             for wk,factor in enumerate([1,mult]):
                 cash[ix]+=np.interp(visits[ix]*factor,*curves[i,wk,slope])
-        cum=np.cumsum(cash/(1+w.DISC)**np.arange(1,16),axis=1)-w.capex(sockets)
+        cum=np.cumsum(cash/(1+w.DISC)**np.arange(1,16),axis=1)-w.capex(sockets)+cost_reduction
         # Year-end recovery sustained to the end. Keep non-recoveries censored.
         recovery=1+np.max(np.where(cum<0,np.arange(1,16),0),axis=1)
         delivered,fees,solar=np.array(employee)[weather].transpose(2,0,1)
         df=(1+w.DISC)**-np.arange(1,16,dtype=float)
         pv_energy=delivered@df
         avg_price=(fees@df)/pv_energy
+        # Additional net cash earned at year-end in years 1-7 only.
+        factors=np.cumsum(df)[6]
+        gaps=np.maximum(0,-cum[:,6:].min(1))
         results[name]=dict(
+            gap_median=float(np.median(gaps)),
+            gap_p90=float(np.quantile(gaps,.9)),
+            seven_year_annual_net_median=float(np.median(gaps)/factors),
+            seven_year_annual_net_p90=float(np.quantile(gaps,.9)/factors),
             employee_price=round(float(np.median(avg_price)),3),
             employee_solar_share=round(float(np.median(solar.sum(1)/delivered.sum(1))),4),
             campus_floor=round(float(np.median(avg_price-cum[:,-1]/pv_energy)),3),

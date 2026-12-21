@@ -1,0 +1,1526 @@
+{
+  "1.05": {
+    "slow": {
+      "gap_median": 116287.57803120307,
+      "gap_p90": 121430.17036970801,
+      "seven_year_annual_net_median": 23105.238980346516,
+      "seven_year_annual_net_p90": 24127.02330994854,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 7.212,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": -76004,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    },
+    "market_proxy": {
+      "gap_median": 89576.92156145643,
+      "gap_p90": 96842.47948266695,
+      "seven_year_annual_net_median": 17798.084841408003,
+      "seven_year_annual_net_p90": 19241.682299857726,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.671,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 58860,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 12
+    },
+    "rapid": {
+      "gap_median": 52526.66622568724,
+      "gap_p90": 62693.449535167536,
+      "seven_year_annual_net_median": 10436.550459927434,
+      "seven_year_annual_net_p90": 12456.593890223221,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 3.29,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 132034,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "quiet_weekends": {
+      "gap_median": 114025.18117953524,
+      "gap_p90": 119399.48118698082,
+      "seven_year_annual_net_median": 22655.722180605942,
+      "seven_year_annual_net_p90": 23723.544626704086,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.012,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -12289,
+      "by_seven": 0,
+      "positive_paths": 54,
+      "median_discounted_recovery_year": ">15"
+    },
+    "price_sensitive": {
+      "gap_median": 130939.03282135725,
+      "gap_p90": 135066.9265343546,
+      "seven_year_annual_net_median": 26016.344104966272,
+      "seven_year_annual_net_p90": 26836.517440235857,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 7.24,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -77387,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "1.8": {
+    "slow": {
+      "gap_median": 75688.42003550654,
+      "gap_p90": 83903.10330293952,
+      "seven_year_annual_net_median": 15038.571295172873,
+      "seven_year_annual_net_p90": 16670.7509592034,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 5.651,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 6838,
+      "by_seven": 0,
+      "positive_paths": 192,
+      "median_discounted_recovery_year": 15
+    },
+    "market_proxy": {
+      "gap_median": 30805.69345263554,
+      "gap_p90": 42847.06389992565,
+      "seven_year_annual_net_median": 6120.799153521389,
+      "seven_year_annual_net_p90": 8513.305271078214,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.238,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 187819,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 0.654,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 272150,
+      "by_seven": 295,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "quiet_weekends": {
+      "gap_median": 72566.45087715687,
+      "gap_p90": 81091.21891033406,
+      "seven_year_annual_net_median": 14418.265629561838,
+      "seven_year_annual_net_p90": 16112.05619596031,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 3.979,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 95476,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 11
+    },
+    "price_sensitive": {
+      "gap_median": 100833.70333695054,
+      "gap_p90": 106749.38972715526,
+      "seven_year_annual_net_median": 20034.7006302639,
+      "seven_year_annual_net_p90": 21210.091416559124,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.851,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -56832,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "2.1": {
+    "slow": {
+      "gap_median": 59477.634203974194,
+      "gap_p90": 68970.09235790183,
+      "seven_year_annual_net_median": 11817.641880027024,
+      "seven_year_annual_net_p90": 13703.70329665216,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 5.042,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 39149,
+      "by_seven": 0,
+      "positive_paths": 285,
+      "median_discounted_recovery_year": 12
+    },
+    "market_proxy": {
+      "gap_median": 7980.6229859664745,
+      "gap_p90": 21642.583842876298,
+      "seven_year_annual_net_median": 1585.6741057357312,
+      "seven_year_annual_net_p90": 4300.176169355462,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 1.519,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 226161,
+      "by_seven": 87,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 8
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 0.016,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 305601,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 56146.84479642913,
+      "gap_p90": 66076.04689189249,
+      "seven_year_annual_net_median": 11155.845611178038,
+      "seven_year_annual_net_p90": 13128.683907270848,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 3.319,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 130571,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "price_sensitive": {
+      "gap_median": 90648.42830582082,
+      "gap_p90": 96463.83846722545,
+      "seven_year_annual_net_median": 18010.983070236445,
+      "seven_year_annual_net_p90": 19166.44992080526,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.737,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -50749,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "2.3": {
+    "slow": {
+      "gap_median": 48732.63811535052,
+      "gap_p90": 59068.263731491104,
+      "seven_year_annual_net_median": 9682.71305380345,
+      "seven_year_annual_net_p90": 11736.303849272947,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.64,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 60516,
+      "by_seven": 0,
+      "positive_paths": 299,
+      "median_discounted_recovery_year": 11
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 7791.238749811669,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 1548.0452539739977,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 1.11,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 247738,
+      "by_seven": 210,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": -0.332,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 324079,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 45478.906562078395,
+      "gap_p90": 56056.26719478043,
+      "seven_year_annual_net_median": 9036.227449846043,
+      "seven_year_annual_net_p90": 11137.84870069291,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.919,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 151818,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "price_sensitive": {
+      "gap_median": 84728.29481726246,
+      "gap_p90": 90295.72230882927,
+      "seven_year_annual_net_median": 16834.70868767092,
+      "seven_year_annual_net_p90": 17940.903733403884,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.646,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -45963,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "2.4": {
+    "slow": {
+      "gap_median": 43362.210300144085,
+      "gap_p90": 54150.49611315659,
+      "seven_year_annual_net_median": 8615.65997558258,
+      "seven_year_annual_net_p90": 10759.190059518553,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.442,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 71072,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 957.8016074035863,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 190.30609639906473,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 0.924,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 257598,
+      "by_seven": 262,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": -0.487,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 332440,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 40189.4100183501,
+      "gap_p90": 51102.85159882017,
+      "seven_year_annual_net_median": 7985.254647783163,
+      "seven_year_annual_net_p90": 10153.651995839986,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.731,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 161864,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "price_sensitive": {
+      "gap_median": 82022.48174514633,
+      "gap_p90": 87197.58086132414,
+      "seven_year_annual_net_median": 16297.089289917074,
+      "seven_year_annual_net_p90": 17325.332407975515,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.606,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -43730,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "2.5": {
+    "slow": {
+      "gap_median": 38021.0338200811,
+      "gap_p90": 49246.67352026947,
+      "seven_year_annual_net_median": 7554.418860259434,
+      "seven_year_annual_net_p90": 9784.84701407756,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.244,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 81593,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 0.741,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 267395,
+      "by_seven": 292,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": -0.634,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 340413,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 34926.84917432137,
+      "gap_p90": 46210.15083203712,
+      "seven_year_annual_net_median": 6939.633713814865,
+      "seven_year_annual_net_p90": 9181.518751775746,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.548,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 171633,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "price_sensitive": {
+      "gap_median": 79559.48013682927,
+      "gap_p90": 84524.44479426951,
+      "seven_year_annual_net_median": 15807.714227398586,
+      "seven_year_annual_net_p90": 16794.20562124591,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.562,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -41437,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "2.6": {
+    "slow": {
+      "gap_median": 32671.054398227796,
+      "gap_p90": 44330.911587641174,
+      "seven_year_annual_net_median": 6491.428683882314,
+      "seven_year_annual_net_p90": 8808.131735052744,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.047,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 92069,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 0.566,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 276528,
+      "by_seven": 295,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": -0.772,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 347817,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 29718.94270466207,
+      "gap_p90": 41334.42075424013,
+      "seven_year_annual_net_median": 5904.8720857372455,
+      "seven_year_annual_net_p90": 8212.757422677165,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.369,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 181088,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "price_sensitive": {
+      "gap_median": 77190.28306905148,
+      "gap_p90": 81745.86134657411,
+      "seven_year_annual_net_median": 15336.977237521185,
+      "seven_year_annual_net_p90": 16242.127439958045,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.52,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -39230,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "2.8": {
+    "slow": {
+      "gap_median": 22019.374422784633,
+      "gap_p90": 34542.321795095624,
+      "seven_year_annual_net_median": 4375.040884415478,
+      "seven_year_annual_net_p90": 6863.231770099835,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 3.659,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 112871,
+      "by_seven": 13,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 0.233,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 294466,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": -1.032,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 361445,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 5
+    },
+    "quiet_weekends": {
+      "gap_median": 19356.81443856909,
+      "gap_p90": 31663.162457184448,
+      "seven_year_annual_net_median": 3846.0154650512486,
+      "seven_year_annual_net_p90": 6291.170113203998,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.029,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 199095,
+      "by_seven": 20,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 8
+    },
+    "price_sensitive": {
+      "gap_median": 73122.3913637414,
+      "gap_p90": 77395.4657002786,
+      "seven_year_annual_net_median": 14528.725732170038,
+      "seven_year_annual_net_p90": 15377.745080564977,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.438,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -34893,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "baseline": {
+    "slow": {
+      "gap_median": 116463.5721275229,
+      "gap_p90": 121676.56387296764,
+      "seven_year_annual_net_median": 23140.207338303964,
+      "seven_year_annual_net_p90": 24175.979362455637,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 7.214,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": -76060,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    },
+    "market_proxy": {
+      "gap_median": 89472.4913429881,
+      "gap_p90": 96870.73777667603,
+      "seven_year_annual_net_median": 17777.335547327482,
+      "seven_year_annual_net_p90": 19247.296954899226,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.726,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 55966,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 12
+    },
+    "rapid": {
+      "gap_median": 53083.6826816827,
+      "gap_p90": 62755.47438966518,
+      "seven_year_annual_net_median": 10547.224347453988,
+      "seven_year_annual_net_p90": 12468.917640619886,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 3.391,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 126682,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "quiet_weekends": {
+      "gap_median": 114204.54890846029,
+      "gap_p90": 119543.61860443476,
+      "seven_year_annual_net_median": 22691.360847369328,
+      "seven_year_annual_net_p90": 23752.18336467307,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.031,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -13308,
+      "by_seven": 0,
+      "positive_paths": 47,
+      "median_discounted_recovery_year": ">15"
+    },
+    "price_sensitive": {
+      "gap_median": 130849.68788473634,
+      "gap_p90": 134884.9031865465,
+      "seven_year_annual_net_median": 25998.5921133326,
+      "seven_year_annual_net_p90": 26800.351127184083,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 7.318,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -81605,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "combined": {
+    "slow": {
+      "gap_median": 35319.4605956178,
+      "gap_p90": 44811.91874954542,
+      "seven_year_annual_net_median": 7017.641880027024,
+      "seven_year_annual_net_p90": 8903.703296652156,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.586,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 63307,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 1.064,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 250319,
+      "by_seven": 280,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": -0.44,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 329759,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 31988.671188072738,
+      "gap_p90": 41917.8732835361,
+      "seven_year_annual_net_median": 6355.845611178039,
+      "seven_year_annual_net_p90": 8328.68390727085,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.864,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 154729,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "price_sensitive": {
+      "gap_median": 66490.25469746442,
+      "gap_p90": 72305.66485886904,
+      "seven_year_annual_net_median": 13210.983070236443,
+      "seven_year_annual_net_p90": 14366.449920805257,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 6.281,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -26591,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  "sponsor": {
+    "slow": {
+      "gap_median": 16811.105993052755,
+      "gap_p90": 22024.097738497516,
+      "seven_year_annual_net_median": 3340.207338303965,
+      "seven_year_annual_net_p90": 4375.979362455639,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 5.337,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 23592,
+      "by_seven": 0,
+      "positive_paths": 292,
+      "median_discounted_recovery_year": 11
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 2.847,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 155619,
+      "by_seven": 292,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 1.512,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 226335,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 14552.082773990158,
+      "gap_p90": 19891.152469964614,
+      "seven_year_annual_net_median": 2891.3608473693307,
+      "seven_year_annual_net_p90": 3952.1833646730697,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.152,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 86344,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "price_sensitive": {
+      "gap_median": 31197.221750266202,
+      "gap_p90": 35232.43705207636,
+      "seven_year_annual_net_median": 6198.592113332602,
+      "seven_year_annual_net_p90": 7000.351127184085,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 5.44,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 18047,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 12
+    }
+  },
+  "reuse": {
+    "slow": {
+      "gap_median": 26463.572127522893,
+      "gap_p90": 31676.563872967647,
+      "seven_year_annual_net_median": 5258.060823280591,
+      "seven_year_annual_net_p90": 6293.832847432263,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 5.519,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": 13940,
+      "by_seven": 0,
+      "positive_paths": 261,
+      "median_discounted_recovery_year": 13
+    },
+    "market_proxy": {
+      "gap_median": 0.0,
+      "gap_p90": 6870.737776676029,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 1365.1504398758523,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 3.029,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 145966,
+      "by_seven": 161,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "rapid": {
+      "gap_median": 0.0,
+      "gap_p90": 0.0,
+      "seven_year_annual_net_median": 0.0,
+      "seven_year_annual_net_p90": 0.0,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 1.694,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 216682,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "quiet_weekends": {
+      "gap_median": 24204.54890846029,
+      "gap_p90": 29543.618604434756,
+      "seven_year_annual_net_median": 4809.214332345955,
+      "seven_year_annual_net_p90": 5870.036849649697,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 4.334,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 76692,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "price_sensitive": {
+      "gap_median": 40849.68788473633,
+      "gap_p90": 44884.90318654649,
+      "seven_year_annual_net_median": 8116.445598309226,
+      "seven_year_annual_net_p90": 8918.204612160709,
+      "employee_price": 5.781,
+      "employee_solar_share": 0.4388,
+      "campus_floor": 5.622,
+      "annual_savings_per_employee": {
+        "0": -1521.89,
+        "5": -205.5,
+        "6": 57.76,
+        "8": 584.25
+      },
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 8395,
+      "by_seven": 0,
+      "positive_paths": 275,
+      "median_discounted_recovery_year": 14
+    }
+  }
+}
