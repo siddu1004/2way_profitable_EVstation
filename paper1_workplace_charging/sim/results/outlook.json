@@ -1,0 +1,89 @@
+{
+  "paths": 300,
+  "initial": 10,
+  "ceiling": 80,
+  "cases": {
+    "slow": [
+      0.08,
+      1,
+      0.08
+    ],
+    "market_proxy": [
+      0.2181,
+      1,
+      0.08
+    ],
+    "rapid": [
+      0.35,
+      1,
+      0.08
+    ],
+    "quiet_weekends": [
+      0.2181,
+      0.5,
+      0.08
+    ],
+    "price_sensitive": [
+      0.2181,
+      1,
+      0.12
+    ]
+  },
+  "results": {
+    "slow": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        13.5,
+        19.8,
+        29.1
+      ],
+      "median_NPV_INR": -67758,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    },
+    "market_proxy": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": 68903,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 12
+    },
+    "rapid": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        33.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 142040,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "quiet_weekends": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -437,
+      "positive_paths": 147,
+      "median_discounted_recovery_year": ">15"
+    },
+    "price_sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        10.0,
+        21.9,
+        58.7,
+        80.0
+      ],
+      "median_NPV_INR": -74195,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  }
+}
