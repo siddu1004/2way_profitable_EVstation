@@ -47,7 +47,7 @@ def validate(cases):
 
 def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, policy="fast_math", starts=(),
              target=.93, fixed_student=None, employee_only=False,
-             student_kwh=1.05, annual_net=0., cost_reduction=0., long_stay=False):
+             student_kwh=1.05, annual_net=0., cost_reduction=0., long_stay=False, environment=d.env):
     validate(cases)
     if not 0<start<=ceiling:
         raise ValueError('Expected 0 < initial visits <= ceiling')
@@ -62,7 +62,7 @@ def simulate(cases,start=10.,ceiling=80.,paths=300, sockets=15, discount=.5, pol
     fixed=[]
     employee=[]
     for i in range(12):
-        cap,sun,base,e,g,need=d.env(801+i,sockets,target=target)
+        cap,sun,base,e,g,need=environment(801+i,sockets,target=target)
         assert np.isclose(e/need,target)
         employee.append((e,6*e-discount*g,g))
         fixed.append(6*e-discount*g-3.3*g-8.5*(e-g)-w.opex(sockets))
