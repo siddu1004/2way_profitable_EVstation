@@ -108,12 +108,14 @@ WEEKDAY[np.where(WEEKDAY)[0][250:]] = False      # 250 working days, rest = holi
 WEEKEND_LOAD_FACTOR = 0.4                        # campus load on weekends/holidays
 
 
-def simulate_year(S, n_opp, policy, weekends=False, seed=7):
+def simulate_year(S, n_opp, policy, weekends=False, seed=7, *, detailed=False):
     """One year of weekday charging. Returns annual net margin (₹) and energy stats."""
     rng = np.random.default_rng(seed)
     solar_used = grid_used = delivered = unmet = need_emp = deliv_emp = 0.0
     solar_only = policy.startswith("bingo")
-    for kday, workday in zip(WEATHER, WEEKDAY):
+    for day, (kday, workday) in enumerate(zip(WEATHER, WEEKDAY)):
+        if detailed:
+            rng = np.random.default_rng([seed, day])
         if not workday and not weekends:
             continue
         pv = kday * PV_PEAK * pv_shape
@@ -195,6 +197,8 @@ def simulate_year(S, n_opp, policy, weekends=False, seed=7):
             deliv_emp += e[:ne].sum()
             rem -= e
         unmet += rem[:ne].sum() if solar_only else 0.0
+    if detailed:
+        return deliv_emp, delivered - deliv_emp, solar_used, grid_used, need_emp
     return dict(delivered_kwh=round(delivered), emp_kwh=round(deliv_emp), solar_kwh=round(solar_used),
                 grid_kwh=round(grid_used), employee_solar_coverage=round(1 - unmet / need_emp, 3))
 
@@ -359,3 +363,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
