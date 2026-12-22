@@ -1,0 +1,1964 @@
+[
+ {
+  "scenario": "mix 0.0/0.0/1.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "vehicles_per_day": 120,
+  "best": null,
+  "designs_tested": 14832,
+  "designs_meeting_service": 0
+ },
+ {
+  "scenario": "mix 0.0/0.1/0.9 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.1,
+   0.9
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.1/0.9 | 120/day",
+   "lev": 8,
+   "ac": 16,
+   "dc": 3,
+   "pv_kwp": 0,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3670000,
+   "annual_cash": 1027223,
+   "payback": 4.51,
+   "simple_payback": 3.57,
+   "npv": 4610123,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.078,
+   "served_per_day": 93.9,
+   "kwh_per_year": 375976,
+   "solar_share": 0.0
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 180
+ },
+ {
+  "scenario": "mix 0.0/0.2/0.8 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.2,
+   0.8
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.2/0.8 | 120/day",
+   "lev": 8,
+   "ac": 16,
+   "dc": 3,
+   "pv_kwp": 20,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 4510000,
+   "annual_cash": 1165248,
+   "payback": 4.97,
+   "simple_payback": 3.87,
+   "npv": 4882702,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.097,
+   "served_per_day": 94.0,
+   "kwh_per_year": 356609,
+   "solar_share": 0.073
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 651
+ },
+ {
+  "scenario": "mix 0.0/0.3/0.7 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.3,
+   0.7
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.3/0.7 | 120/day",
+   "lev": 12,
+   "ac": 16,
+   "dc": 2,
+   "pv_kwp": 40,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 4510000,
+   "annual_cash": 1125486,
+   "payback": 5.2,
+   "simple_payback": 4.01,
+   "npv": 4562196,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.093,
+   "served_per_day": 95.3,
+   "kwh_per_year": 326355,
+   "solar_share": 0.158
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 1284
+ },
+ {
+  "scenario": "mix 0.0/0.4/0.6 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.4,
+   0.6
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.4/0.6 | 120/day",
+   "lev": 16,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5210000,
+   "annual_cash": 1278029,
+   "payback": 5.31,
+   "simple_payback": 4.08,
+   "npv": 5091794,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.089,
+   "served_per_day": 96.5,
+   "kwh_per_year": 305444,
+   "solar_share": 0.25
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2235
+ },
+ {
+  "scenario": "mix 0.0/0.5/0.5 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.5,
+   0.5
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.5/0.5 | 120/day",
+   "lev": 24,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 7010000,
+   "annual_cash": 1624347,
+   "payback": 5.71,
+   "simple_payback": 4.32,
+   "npv": 6083358,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.034,
+   "served_per_day": 101.9,
+   "kwh_per_year": 299842,
+   "solar_share": 0.406
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3213
+ },
+ {
+  "scenario": "mix 0.0/0.6/0.4 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.6,
+   0.4
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.6/0.4 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5910000,
+   "annual_cash": 1343200,
+   "payback": 5.86,
+   "simple_payback": 4.4,
+   "npv": 4917120,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.077,
+   "served_per_day": 99.7,
+   "kwh_per_year": 258809,
+   "solar_share": 0.466
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3978
+ },
+ {
+  "scenario": "mix 0.0/0.7/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.7,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.7/0.3 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5910000,
+   "annual_cash": 1334084,
+   "payback": 5.91,
+   "simple_payback": 4.43,
+   "npv": 4843634,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.093,
+   "served_per_day": 99.3,
+   "kwh_per_year": 242477,
+   "solar_share": 0.501
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4464
+ },
+ {
+  "scenario": "mix 0.0/0.8/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.8,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.8/0.2 | 120/day",
+   "lev": 32,
+   "ac": 6,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5930000,
+   "annual_cash": 1269179,
+   "payback": 6.34,
+   "simple_payback": 4.67,
+   "npv": 4300453,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.046,
+   "served_per_day": 105.0,
+   "kwh_per_year": 234190,
+   "solar_share": 0.507
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4704
+ },
+ {
+  "scenario": "mix 0.0/0.9/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   0.9,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/0.9/0.1 | 120/day",
+   "lev": 32,
+   "ac": 2,
+   "dc": 0,
+   "pv_kwp": 40,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 2310000,
+   "annual_cash": 514611,
+   "payback": 6.01,
+   "simple_payback": 4.49,
+   "npv": 1838118,
+   "emp_energy": 0.913,
+   "public_turned_away": 0.092,
+   "served_per_day": 100.9,
+   "kwh_per_year": 194716,
+   "solar_share": 0.261
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5739
+ },
+ {
+  "scenario": "mix 0.0/1.0/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.0/1.0/0.0 | 120/day",
+   "lev": 48,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "no_agent",
+   "capex": 3290000,
+   "annual_cash": 665676,
+   "payback": 6.83,
+   "simple_payback": 4.94,
+   "npv": 2075809,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.008,
+   "served_per_day": 111.4,
+   "kwh_per_year": 201858,
+   "solar_share": 0.331
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5715
+ },
+ {
+  "scenario": "mix 0.1/0.0/0.9 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.0,
+   0.9
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.0/0.9 | 120/day",
+   "lev": 8,
+   "ac": 16,
+   "dc": 3,
+   "pv_kwp": 0,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3670000,
+   "annual_cash": 996136,
+   "payback": 4.68,
+   "simple_payback": 3.68,
+   "npv": 4359540,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.087,
+   "served_per_day": 92.6,
+   "kwh_per_year": 359682,
+   "solar_share": 0.0
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 180
+ },
+ {
+  "scenario": "mix 0.1/0.1/0.8 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.1,
+   0.8
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.1/0.8 | 120/day",
+   "lev": 8,
+   "ac": 16,
+   "dc": 2,
+   "pv_kwp": 0,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 2770000,
+   "annual_cash": 706009,
+   "payback": 5.06,
+   "simple_payback": 3.92,
+   "npv": 2920916,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.099,
+   "served_per_day": 93.1,
+   "kwh_per_year": 324190,
+   "solar_share": 0.0
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 714
+ },
+ {
+  "scenario": "mix 0.1/0.2/0.7 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.2,
+   0.7
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.2/0.7 | 120/day",
+   "lev": 12,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 20,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3470000,
+   "annual_cash": 861270,
+   "payback": 5.23,
+   "simple_payback": 4.03,
+   "npv": 3472426,
+   "emp_energy": 0.999,
+   "public_turned_away": 0.087,
+   "served_per_day": 94.8,
+   "kwh_per_year": 306707,
+   "solar_share": 0.085
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 1272
+ },
+ {
+  "scenario": "mix 0.1/0.3/0.6 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.3,
+   0.6
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.3/0.6 | 120/day",
+   "lev": 12,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 40,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 4310000,
+   "annual_cash": 1048012,
+   "payback": 5.37,
+   "simple_payback": 4.11,
+   "npv": 4137695,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.098,
+   "served_per_day": 95.1,
+   "kwh_per_year": 289555,
+   "solar_share": 0.177
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2328
+ },
+ {
+  "scenario": "mix 0.1/0.4/0.5 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.4,
+   0.5
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.4/0.5 | 120/day",
+   "lev": 16,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5010000,
+   "annual_cash": 1166866,
+   "payback": 5.68,
+   "simple_payback": 4.29,
+   "npv": 4395744,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.09,
+   "served_per_day": 96.7,
+   "kwh_per_year": 271981,
+   "solar_share": 0.279
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3384
+ },
+ {
+  "scenario": "mix 0.1/0.5/0.4 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.5,
+   0.4
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.5/0.4 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 1,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 4230000,
+   "annual_cash": 940150,
+   "payback": 6.02,
+   "simple_payback": 4.5,
+   "npv": 3348260,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.05,
+   "served_per_day": 100.9,
+   "kwh_per_year": 247557,
+   "solar_share": 0.308
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4182
+ },
+ {
+  "scenario": "mix 0.1/0.6/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.6,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.6/0.3 | 120/day",
+   "lev": 24,
+   "ac": 6,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5810000,
+   "annual_cash": 1288510,
+   "payback": 6.04,
+   "simple_payback": 4.51,
+   "npv": 4576277,
+   "emp_energy": 0.998,
+   "public_turned_away": 0.063,
+   "served_per_day": 101.0,
+   "kwh_per_year": 230467,
+   "solar_share": 0.517
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4734
+ },
+ {
+  "scenario": "mix 0.1/0.7/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.7,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.7/0.2 | 120/day",
+   "lev": 24,
+   "ac": 4,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5710000,
+   "annual_cash": 1235440,
+   "payback": 6.25,
+   "simple_payback": 4.62,
+   "npv": 4248494,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.09,
+   "served_per_day": 99.7,
+   "kwh_per_year": 209422,
+   "solar_share": 0.555
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5490
+ },
+ {
+  "scenario": "mix 0.1/0.8/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.8,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.8/0.1 | 120/day",
+   "lev": 32,
+   "ac": 2,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3150000,
+   "annual_cash": 676959,
+   "payback": 6.31,
+   "simple_payback": 4.65,
+   "npv": 2306758,
+   "emp_energy": 0.925,
+   "public_turned_away": 0.061,
+   "served_per_day": 103.1,
+   "kwh_per_year": 185585,
+   "solar_share": 0.39
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5625
+ },
+ {
+  "scenario": "mix 0.1/0.9/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.1,
+   0.9,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.1/0.9/0.0 | 120/day",
+   "lev": 32,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 20,
+   "battery_kwh": 0,
+   "policy": "agent_queue_solar",
+   "capex": 1370000,
+   "annual_cash": 324212,
+   "payback": 5.56,
+   "simple_payback": 4.23,
+   "npv": 1243370,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.077,
+   "served_per_day": 102.7,
+   "kwh_per_year": 171232,
+   "solar_share": 0.153
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 6783
+ },
+ {
+  "scenario": "mix 0.2/0.0/0.8 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.0,
+   0.8
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.0/0.8 | 120/day",
+   "lev": 8,
+   "ac": 16,
+   "dc": 3,
+   "pv_kwp": 0,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3670000,
+   "annual_cash": 893350,
+   "payback": 5.37,
+   "simple_payback": 4.11,
+   "npv": 3531013,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.093,
+   "served_per_day": 92.3,
+   "kwh_per_year": 328370,
+   "solar_share": 0.0
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 318
+ },
+ {
+  "scenario": "mix 0.2/0.1/0.7 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.1,
+   0.7
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.1/0.7 | 120/day",
+   "lev": 12,
+   "ac": 16,
+   "dc": 2,
+   "pv_kwp": 20,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3670000,
+   "annual_cash": 867371,
+   "payback": 5.57,
+   "simple_payback": 4.23,
+   "npv": 3321607,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.068,
+   "served_per_day": 94.7,
+   "kwh_per_year": 298279,
+   "solar_share": 0.084
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 1035
+ },
+ {
+  "scenario": "mix 0.2/0.2/0.6 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.2,
+   0.6
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.2/0.6 | 120/day",
+   "lev": 12,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 40,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 4310000,
+   "annual_cash": 1023390,
+   "payback": 5.54,
+   "simple_payback": 4.21,
+   "npv": 3939229,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.094,
+   "served_per_day": 94.3,
+   "kwh_per_year": 275039,
+   "solar_share": 0.182
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2172
+ },
+ {
+  "scenario": "mix 0.2/0.3/0.5 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.3,
+   0.5
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.3/0.5 | 120/day",
+   "lev": 16,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5010000,
+   "annual_cash": 1135437,
+   "payback": 5.88,
+   "simple_payback": 4.41,
+   "npv": 4142407,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.069,
+   "served_per_day": 96.9,
+   "kwh_per_year": 258765,
+   "solar_share": 0.288
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3168
+ },
+ {
+  "scenario": "mix 0.2/0.4/0.4 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.4,
+   0.4
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.4/0.4 | 120/day",
+   "lev": 16,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6690000,
+   "annual_cash": 1458993,
+   "payback": 6.18,
+   "simple_payback": 4.59,
+   "npv": 5070491,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.081,
+   "served_per_day": 97.3,
+   "kwh_per_year": 243249,
+   "solar_share": 0.477
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4416
+ },
+ {
+  "scenario": "mix 0.2/0.5/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.5,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.5/0.3 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5910000,
+   "annual_cash": 1275899,
+   "payback": 6.27,
+   "simple_payback": 4.63,
+   "npv": 4374621,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.03,
+   "served_per_day": 102.4,
+   "kwh_per_year": 221292,
+   "solar_share": 0.535
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4734
+ },
+ {
+  "scenario": "mix 0.2/0.6/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.6,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.6/0.2 | 120/day",
+   "lev": 24,
+   "ac": 4,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5710000,
+   "annual_cash": 1205631,
+   "payback": 6.46,
+   "simple_payback": 4.74,
+   "npv": 4008217,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.056,
+   "served_per_day": 101.5,
+   "kwh_per_year": 199549,
+   "solar_share": 0.576
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5508
+ },
+ {
+  "scenario": "mix 0.2/0.7/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.7,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.7/0.1 | 120/day",
+   "lev": 24,
+   "ac": 4,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3130000,
+   "annual_cash": 682124,
+   "payback": 6.19,
+   "simple_payback": 4.59,
+   "npv": 2368392,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.097,
+   "served_per_day": 99.0,
+   "kwh_per_year": 167454,
+   "solar_share": 0.439
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 6078
+ },
+ {
+  "scenario": "mix 0.2/0.8/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.2,
+   0.8,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.2/0.8/0.0 | 120/day",
+   "lev": 32,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 40,
+   "battery_kwh": 0,
+   "policy": "agent_queue_solar",
+   "capex": 2210000,
+   "annual_cash": 487688,
+   "payback": 6.08,
+   "simple_payback": 4.53,
+   "npv": 1721098,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.051,
+   "served_per_day": 104.1,
+   "kwh_per_year": 160780,
+   "solar_share": 0.309
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 6783
+ },
+ {
+  "scenario": "mix 0.3/0.0/0.7 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.0,
+   0.7
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.0/0.7 | 120/day",
+   "lev": 16,
+   "ac": 12,
+   "dc": 3,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6110000,
+   "annual_cash": 1359569,
+   "payback": 6.01,
+   "simple_payback": 4.49,
+   "npv": 4849064,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.072,
+   "served_per_day": 93.3,
+   "kwh_per_year": 294424,
+   "solar_share": 0.218
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 867
+ },
+ {
+  "scenario": "mix 0.3/0.1/0.6 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.1,
+   0.6
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.1/0.6 | 120/day",
+   "lev": 16,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5210000,
+   "annual_cash": 1168057,
+   "payback": 5.96,
+   "simple_payback": 4.46,
+   "npv": 4205342,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.083,
+   "served_per_day": 93.8,
+   "kwh_per_year": 261861,
+   "solar_share": 0.261
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 1569
+ },
+ {
+  "scenario": "mix 0.3/0.2/0.5 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.2,
+   0.5
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.2/0.5 | 120/day",
+   "lev": 16,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5010000,
+   "annual_cash": 1105589,
+   "payback": 6.08,
+   "simple_payback": 4.53,
+   "npv": 3901806,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.092,
+   "served_per_day": 94.3,
+   "kwh_per_year": 242745,
+   "solar_share": 0.295
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2778
+ },
+ {
+  "scenario": "mix 0.3/0.3/0.4 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.3,
+   0.4
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.3/0.4 | 120/day",
+   "lev": 16,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5010000,
+   "annual_cash": 1066594,
+   "payback": 6.39,
+   "simple_payback": 4.7,
+   "npv": 3587483,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.094,
+   "served_per_day": 95.2,
+   "kwh_per_year": 229009,
+   "solar_share": 0.321
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3999
+ },
+ {
+  "scenario": "mix 0.3/0.4/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.4,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.4/0.3 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5910000,
+   "annual_cash": 1239197,
+   "payback": 6.52,
+   "simple_payback": 4.77,
+   "npv": 4078784,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.025,
+   "served_per_day": 101.2,
+   "kwh_per_year": 206897,
+   "solar_share": 0.554
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4653
+ },
+ {
+  "scenario": "mix 0.3/0.5/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.5,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.5/0.2 | 120/day",
+   "lev": 24,
+   "ac": 4,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5710000,
+   "annual_cash": 1167886,
+   "payback": 6.74,
+   "simple_payback": 4.89,
+   "npv": 3703963,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.04,
+   "served_per_day": 101.4,
+   "kwh_per_year": 187040,
+   "solar_share": 0.601
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5535
+ },
+ {
+  "scenario": "mix 0.3/0.6/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.6,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.6/0.1 | 120/day",
+   "lev": 24,
+   "ac": 2,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3030000,
+   "annual_cash": 637825,
+   "payback": 6.48,
+   "simple_payback": 4.75,
+   "npv": 2111306,
+   "emp_energy": 0.941,
+   "public_turned_away": 0.09,
+   "served_per_day": 98.1,
+   "kwh_per_year": 151520,
+   "solar_share": 0.478
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 6105
+ },
+ {
+  "scenario": "mix 0.3/0.7/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.3,
+   0.7,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.3/0.7/0.0 | 120/day",
+   "lev": 32,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 40,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 2210000,
+   "annual_cash": 460508,
+   "payback": 6.57,
+   "simple_payback": 4.8,
+   "npv": 1502015,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.027,
+   "served_per_day": 104.9,
+   "kwh_per_year": 149897,
+   "solar_share": 0.327
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 6783
+ },
+ {
+  "scenario": "mix 0.4/0.0/0.6 | 120/day",
+  "mix_2w_3w_car": [
+   0.4,
+   0.0,
+   0.6
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.4/0.0/0.6 | 120/day",
+   "lev": 24,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 7010000,
+   "annual_cash": 1446213,
+   "payback": 6.66,
+   "simple_payback": 4.85,
+   "npv": 4647472,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.083,
+   "served_per_day": 92.8,
+   "kwh_per_year": 245219,
+   "solar_share": 0.396
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 1155
+ },
+ {
+  "scenario": "mix 0.4/0.1/0.5 | 120/day",
+  "mix_2w_3w_car": [
+   0.4,
+   0.1,
+   0.5
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.4/0.1/0.5 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6810000,
+   "annual_cash": 1392183,
+   "payback": 6.74,
+   "simple_payback": 4.89,
+   "npv": 4411951,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.077,
+   "served_per_day": 94.1,
+   "kwh_per_year": 227284,
+   "solar_share": 0.452
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2001
+ },
+ {
+  "scenario": "mix 0.4/0.2/0.4 | 120/day",
+  "mix_2w_3w_car": [
+   0.4,
+   0.2,
+   0.4
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.4/0.2/0.4 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6810000,
+   "annual_cash": 1362450,
+   "payback": 6.94,
+   "simple_payback": 5.0,
+   "npv": 4172286,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.041,
+   "served_per_day": 97.3,
+   "kwh_per_year": 216820,
+   "solar_share": 0.487
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3438
+ },
+ {
+  "scenario": "mix 0.4/0.3/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.4,
+   0.3,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.4/0.3/0.3 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5910000,
+   "annual_cash": 1188305,
+   "payback": 6.89,
+   "simple_payback": 4.97,
+   "npv": 3668558,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.047,
+   "served_per_day": 98.3,
+   "kwh_per_year": 188610,
+   "solar_share": 0.578
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4236
+ },
+ {
+  "scenario": "mix 0.4/0.4/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.4,
+   0.4,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.4/0.4/0.2 | 120/day",
+   "lev": 24,
+   "ac": 6,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5810000,
+   "annual_cash": 1140550,
+   "payback": 7.12,
+   "simple_payback": 5.09,
+   "npv": 3383622,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.052,
+   "served_per_day": 99.2,
+   "kwh_per_year": 172136,
+   "solar_share": 0.635
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5205
+ },
+ {
+  "scenario": "mix 0.4/0.5/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.4,
+   0.5,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.4/0.5/0.1 | 120/day",
+   "lev": 24,
+   "ac": 4,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3130000,
+   "annual_cash": 619090,
+   "payback": 7.05,
+   "simple_payback": 5.06,
+   "npv": 1860289,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.087,
+   "served_per_day": 97.7,
+   "kwh_per_year": 141428,
+   "solar_share": 0.509
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 6072
+ },
+ {
+  "scenario": "mix 0.4/0.6/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.4,
+   0.6,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.4/0.6/0.0 | 120/day",
+   "lev": 32,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3050000,
+   "annual_cash": 601538,
+   "payback": 7.07,
+   "simple_payback": 5.07,
+   "npv": 1798814,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.019,
+   "served_per_day": 104.1,
+   "kwh_per_year": 134589,
+   "solar_share": 0.503
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 6189
+ },
+ {
+  "scenario": "mix 0.5/0.0/0.5 | 120/day",
+  "mix_2w_3w_car": [
+   0.5,
+   0.0,
+   0.5
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.5/0.0/0.5 | 120/day",
+   "lev": 24,
+   "ac": 12,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 7010000,
+   "annual_cash": 1345567,
+   "payback": 7.35,
+   "simple_payback": 5.21,
+   "npv": 3836193,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.073,
+   "served_per_day": 93.2,
+   "kwh_per_year": 219870,
+   "solar_share": 0.416
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 1731
+ },
+ {
+  "scenario": "mix 0.5/0.1/0.4 | 120/day",
+  "mix_2w_3w_car": [
+   0.5,
+   0.1,
+   0.4
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.5/0.1/0.4 | 120/day",
+   "lev": 24,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6810000,
+   "annual_cash": 1294834,
+   "payback": 7.45,
+   "simple_payback": 5.26,
+   "npv": 3627255,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.073,
+   "served_per_day": 94.4,
+   "kwh_per_year": 201236,
+   "solar_share": 0.491
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2862
+ },
+ {
+  "scenario": "mix 0.5/0.2/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.5,
+   0.2,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.5/0.2/0.3 | 120/day",
+   "lev": 24,
+   "ac": 6,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5810000,
+   "annual_cash": 1105995,
+   "payback": 7.44,
+   "simple_payback": 5.25,
+   "npv": 3105083,
+   "emp_energy": 0.999,
+   "public_turned_away": 0.1,
+   "served_per_day": 94.0,
+   "kwh_per_year": 168846,
+   "solar_share": 0.604
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3960
+ },
+ {
+  "scenario": "mix 0.5/0.3/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.5,
+   0.3,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.5/0.3/0.2 | 120/day",
+   "lev": 24,
+   "ac": 6,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5810000,
+   "annual_cash": 1084275,
+   "payback": 7.65,
+   "simple_payback": 5.36,
+   "npv": 2930001,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.092,
+   "served_per_day": 95.4,
+   "kwh_per_year": 155437,
+   "solar_share": 0.659
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4737
+ },
+ {
+  "scenario": "mix 0.5/0.4/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.5,
+   0.4,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.5/0.4/0.1 | 120/day",
+   "lev": 32,
+   "ac": 2,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3150000,
+   "annual_cash": 565549,
+   "payback": 8.08,
+   "simple_payback": 5.57,
+   "npv": 1408715,
+   "emp_energy": 0.951,
+   "public_turned_away": 0.045,
+   "served_per_day": 99.2,
+   "kwh_per_year": 127417,
+   "solar_share": 0.556
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4965
+ },
+ {
+  "scenario": "mix 0.5/0.5/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.5,
+   0.5,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.5/0.5/0.0 | 120/day",
+   "lev": 32,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3050000,
+   "annual_cash": 575810,
+   "payback": 7.53,
+   "simple_payback": 5.3,
+   "npv": 1591429,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.028,
+   "served_per_day": 102.0,
+   "kwh_per_year": 119531,
+   "solar_share": 0.56
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5655
+ },
+ {
+  "scenario": "mix 0.6/0.0/0.4 | 120/day",
+  "mix_2w_3w_car": [
+   0.6,
+   0.0,
+   0.4
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.6/0.0/0.4 | 120/day",
+   "lev": 32,
+   "ac": 8,
+   "dc": 2,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6930000,
+   "annual_cash": 1217406,
+   "payback": 8.34,
+   "simple_payback": 5.69,
+   "npv": 2883131,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.064,
+   "served_per_day": 93.6,
+   "kwh_per_year": 185929,
+   "solar_share": 0.483
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2331
+ },
+ {
+  "scenario": "mix 0.6/0.1/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.6,
+   0.1,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.6/0.1/0.3 | 120/day",
+   "lev": 32,
+   "ac": 6,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5930000,
+   "annual_cash": 1030334,
+   "payback": 8.48,
+   "simple_payback": 5.76,
+   "npv": 2375198,
+   "emp_energy": 0.999,
+   "public_turned_away": 0.077,
+   "served_per_day": 94.1,
+   "kwh_per_year": 154410,
+   "solar_share": 0.607
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3303
+ },
+ {
+  "scenario": "mix 0.6/0.2/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.6,
+   0.2,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.6/0.2/0.2 | 120/day",
+   "lev": 32,
+   "ac": 6,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5930000,
+   "annual_cash": 1012452,
+   "payback": 8.7,
+   "simple_payback": 5.86,
+   "npv": 2231061,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.051,
+   "served_per_day": 96.7,
+   "kwh_per_year": 142873,
+   "solar_share": 0.661
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4161
+ },
+ {
+  "scenario": "mix 0.6/0.3/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.6,
+   0.3,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.6/0.3/0.1 | 120/day",
+   "lev": 32,
+   "ac": 2,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3150000,
+   "annual_cash": 534929,
+   "payback": 8.77,
+   "simple_payback": 5.89,
+   "npv": 1161893,
+   "emp_energy": 0.955,
+   "public_turned_away": 0.075,
+   "served_per_day": 95.9,
+   "kwh_per_year": 110372,
+   "solar_share": 0.617
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4965
+ },
+ {
+  "scenario": "mix 0.6/0.4/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.6,
+   0.4,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.6/0.4/0.0 | 120/day",
+   "lev": 32,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3050000,
+   "annual_cash": 539533,
+   "payback": 8.26,
+   "simple_payback": 5.65,
+   "npv": 1299009,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.056,
+   "served_per_day": 98.5,
+   "kwh_per_year": 102366,
+   "solar_share": 0.633
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5655
+ },
+ {
+  "scenario": "mix 0.7/0.0/0.3 | 120/day",
+  "mix_2w_3w_car": [
+   0.7,
+   0.0,
+   0.3
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.7/0.0/0.3 | 120/day",
+   "lev": 32,
+   "ac": 8,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6030000,
+   "annual_cash": 955196,
+   "payback": 9.75,
+   "simple_payback": 6.31,
+   "npv": 1669538,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.092,
+   "served_per_day": 92.3,
+   "kwh_per_year": 142237,
+   "solar_share": 0.575
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3012
+ },
+ {
+  "scenario": "mix 0.7/0.1/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.7,
+   0.1,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.7/0.1/0.2 | 120/day",
+   "lev": 32,
+   "ac": 4,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5830000,
+   "annual_cash": 912651,
+   "payback": 9.93,
+   "simple_payback": 6.39,
+   "npv": 1526599,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.097,
+   "served_per_day": 93.0,
+   "kwh_per_year": 124093,
+   "solar_share": 0.684
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3909
+ },
+ {
+  "scenario": "mix 0.7/0.2/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.7,
+   0.2,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.7/0.2/0.1 | 120/day",
+   "lev": 32,
+   "ac": 2,
+   "dc": 1,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 4050000,
+   "annual_cash": 617594,
+   "payback": 10.36,
+   "simple_payback": 6.56,
+   "npv": 928230,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.088,
+   "served_per_day": 94.5,
+   "kwh_per_year": 108797,
+   "solar_share": 0.595
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 4881
+ },
+ {
+  "scenario": "mix 0.7/0.3/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.7,
+   0.3,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.7/0.3/0.0 | 120/day",
+   "lev": 32,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3050000,
+   "annual_cash": 506920,
+   "payback": 9.05,
+   "simple_payback": 6.02,
+   "npv": 1036126,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.094,
+   "served_per_day": 94.8,
+   "kwh_per_year": 85139,
+   "solar_share": 0.72
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 5016
+ },
+ {
+  "scenario": "mix 0.8/0.0/0.2 | 120/day",
+  "mix_2w_3w_car": [
+   0.8,
+   0.0,
+   0.2
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.8/0.0/0.2 | 120/day",
+   "lev": 48,
+   "ac": 4,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 6070000,
+   "annual_cash": 803559,
+   "payback": 13.22,
+   "simple_payback": 7.55,
+   "npv": 407237,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.066,
+   "served_per_day": 93.5,
+   "kwh_per_year": 108721,
+   "solar_share": 0.663
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 2997
+ },
+ {
+  "scenario": "mix 0.8/0.1/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.8,
+   0.1,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.8/0.1/0.1 | 120/day",
+   "lev": 48,
+   "ac": 2,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5970000,
+   "annual_cash": 769561,
+   "payback": 13.9,
+   "simple_payback": 7.76,
+   "npv": 233194,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.042,
+   "served_per_day": 95.9,
+   "kwh_per_year": 94636,
+   "solar_share": 0.76
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3492
+ },
+ {
+  "scenario": "mix 0.8/0.2/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.8,
+   0.2,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.8/0.2/0.0 | 120/day",
+   "lev": 48,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3290000,
+   "annual_cash": 453536,
+   "payback": 12.29,
+   "simple_payback": 7.25,
+   "npv": 365816,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.039,
+   "served_per_day": 97.1,
+   "kwh_per_year": 72350,
+   "solar_share": 0.76
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3888
+ },
+ {
+  "scenario": "mix 0.9/0.0/0.1 | 120/day",
+  "mix_2w_3w_car": [
+   0.9,
+   0.0,
+   0.1
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.9/0.0/0.1 | 120/day",
+   "lev": 48,
+   "ac": 2,
+   "dc": 1,
+   "pv_kwp": 100,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 5970000,
+   "annual_cash": 668558,
+   "payback": null,
+   "simple_payback": 8.93,
+   "npv": -580964,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.068,
+   "served_per_day": 93.5,
+   "kwh_per_year": 78932,
+   "solar_share": 0.739
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3462
+ },
+ {
+  "scenario": "mix 0.9/0.1/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   0.9,
+   0.1,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 0.9/0.1/0.0 | 120/day",
+   "lev": 48,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3290000,
+   "annual_cash": 374698,
+   "payback": null,
+   "simple_payback": 8.78,
+   "npv": -269674,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.06,
+   "served_per_day": 94.7,
+   "kwh_per_year": 56569,
+   "solar_share": 0.798
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3888
+ },
+ {
+  "scenario": "mix 1.0/0.0/0.0 | 120/day",
+  "mix_2w_3w_car": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "vehicles_per_day": 120,
+  "best": {
+   "scenario": "mix 1.0/0.0/0.0 | 120/day",
+   "lev": 48,
+   "ac": 0,
+   "dc": 0,
+   "pv_kwp": 60,
+   "battery_kwh": 0,
+   "policy": "agent_queue",
+   "capex": 3290000,
+   "annual_cash": 273519,
+   "payback": null,
+   "simple_payback": 12.03,
+   "npv": -1085252,
+   "emp_energy": 1.0,
+   "public_turned_away": 0.083,
+   "served_per_day": 92.8,
+   "kwh_per_year": 40878,
+   "solar_share": 0.761
+  },
+  "designs_tested": 14832,
+  "designs_meeting_service": 3249
+ }
+]

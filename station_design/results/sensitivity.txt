@@ -1,0 +1,11 @@
+India 2025 sales mix, 120 vehicles/day; one input changed at a time
+Base case                              payback   8.4 y  simple  5.72  LEV 32 AC 2 DC 0 PV 60 B 0  capex ₹31.5 L
+Walk-in prices -20%                    payback  13.0 y  simple  7.49  LEV 32 AC 2 DC 0 PV 100 B 0  capex ₹48.3 L
+Walk-in prices +20%                    payback  5.51 y  simple  4.19  LEV 32 AC 2 DC 0 PV 20 B 0  capex ₹14.7 L
+Employee price ₹8 instead of ₹6        payback  7.27 y  simple  5.17  LEV 32 AC 2 DC 0 PV 60 B 0  capex ₹31.5 L
+Employee price ₹4 instead of ₹6        payback   9.8 y  simple  6.33  LEV 32 AC 2 DC 0 PV 100 B 0  capex ₹48.3 L
+Solar cost -20% (₹33,600/kWp)          payback  6.58 y  simple  4.81  LEV 32 AC 2 DC 0 PV 60 B 0  capex ₹26.5 L
+LEV point cost doubled (₹30,000)       payback 10.09 y  simple  6.45  LEV 32 AC 4 DC 0 PV 100 B 0  capex ₹54.1 L
+Grid tariff +20% (₹9.60/kWh)           payback  9.47 y  simple  6.19  LEV 32 AC 2 DC 0 PV 100 B 0  capex ₹48.3 L
+No export credit for spare solar       payback  9.38 y  simple  6.16  LEV 32 AC 2 DC 0 PV 60 B 0  capex ₹31.5 L
+Battery cost halved (₹11,000/kWh)      payback   8.4 y  simple  5.72  LEV 32 AC 2 DC 0 PV 60 B 0  capex ₹31.5 L
