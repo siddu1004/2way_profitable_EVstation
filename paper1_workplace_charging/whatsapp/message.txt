@@ -1,0 +1,36 @@
+*Paper 1 update: Solar workplace charging for E2Ws (Coimbatore campus)* ☀️🛵
+
+We tested the draft over a *full year* instead of one sunny day. Results are simulated with assumed inputs; real campus data is still needed.
+
+*1️⃣ The draft's sunny-day trap* (graph 1)
+Spare solar: 118 kWh on a clear day, but only 16.8 kWh at 85% solar and 0.2 kWh at 80%. The 25 bikes need 29 kWh/day.
+➡️ The 11.85-year payback assumed 250 perfectly sunny days. Over 15 years it actually *loses ~₹64k*.
+
+*2️⃣ Students make it pay* (graph 2)
+• Employees only: *loss* of ₹1.8–2.5 lakh over 15 years ❌
+• Shared chargers + ~22 student visits/day + weekend access: *+₹1.87 lakh*, money back in *~7 years* ✅ (212 of 300 simulated futures)
+• Employees still pay about ₹5.78/kWh
+
+*3️⃣ Best pricing method for students* (graph 3)
+Money back by year 7:
+• Fixed ₹13: 43%
+• Negative-order pricing: 52%
+• Learning algorithm (bandit): 69%
+• *Mathematical lookup table: 71%* 🏆
+
+*4️⃣ What can break it* (graph 4)
+• Weekend demand halved → payback slips to *year 10*
+• Students very price-sensitive → *never* pays back
+• Closed on weekends → *never* pays back
+
+*⚠️ Important*
+• TN's *200 free units* mean many employees pay little at home, so ₹6 at work isn't always a saving. At ₹8 home cost they save ~₹584/yr; at ₹5 they lose ~₹206/yr.
+• Payback depends mostly on *students + weekends*, not on solar alone.
+
+*📋 Next steps*
+1. Rewrite the paper's results with these numbers
+2. Survey students: what price would they pay, would they charge on weekends?
+3. Get real campus solar and load data, plus electricity bills
+4. Check the 2026-27 TNERC tariff order
+
+_Full details: github.com/siddu1004/2way_profitable_EVstation (paper1_workplace_charging/README.md)_
