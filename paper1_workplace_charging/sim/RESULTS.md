@@ -57,3 +57,24 @@ Findings:
 - **Weekends + a student price of ₹10–12 is the sweet spot**: payback ~8–12 years and positive NPV in every sensitivity case. Bold = best price for each sensitivity.
 - **The best price is a hump:** too low earns too little per kWh; too high drives students away. The peak moves with how price-sensitive students are, so a **survey of student willingness to pay** is the next data to collect.
 - Students still pay less than typical public E2W charging at ₹10–12, and employees keep ₹6.
+
+## Full factorial sweep — `sweep.py` (1,200 decisions × 9 scenarios × 300 paths)
+Decisions: dispatch (uncontrolled, SAWEC, F-factor, bingo, bingo+F-factor) × build (fixed 15/25/35/50/65, MacCready with wind-triangle / naive / perfect-foresight forecast) × employee price (₹4/5/6) × student price (₹6–14) × weekend operation. Scenarios: student price sensitivity (4/8/12% per ₹) × export value (₹3.1/3.3/3.6). Full table: `results/sweep_all.csv`; chart: `results/sweep_main_effects.png`.
+
+**Best and most robust decision (rank 1 on both mean NPV and minimax regret):**
+bingo-fuel dispatch + MacCready build with wind-triangle forecast + weekend operation + employees ₹6 + students ₹12.
+- Median discounted payback: **7.8–8.4 y** (students not very price-sensitive), **9.3–10.3 y** (moderately), **~15 y or more** (very sensitive).
+- Mean NPV +₹0.68 L; worst scenario −₹0.16 L.
+
+**What matters, in order (main effects on mean NPV):**
+1. **Build size:** fixed 65 sockets −₹4.0 L vs MacCready/15 sockets −₹1.1 L. Over-building is the biggest mistake.
+2. **Weekend operation:** +₹1.3 L.
+3. **Dispatch:** bingo rule +₹1.0–1.2 L vs grid-backed strategies. F-factor adds nothing on top.
+4. **Student price:** best at ₹10–12; ₹6 is the worst.
+5. **Employee price:** higher is better for the campus, but ₹6 is above many employees' home cost under 200 free units (see REMAINING_20 A1).
+
+**Notes for the paper**
+- Only **1.3%** of all 1,200 decisions have positive NPV in every scenario: viability is narrow and depends on the setup.
+- MacCready with a perfect-foresight forecast is barely better than with the wind-triangle forecast: the simple forecast captures almost all the value.
+- The F-factor's effect is negligible in every combination. Report it as a negative result: the risk is whole cloudy days, not intra-day shear.
+- The export value (₹3.1–3.6) moves payback by under 1 year; student price sensitivity moves it by 6+ years. **The student willingness-to-pay survey is the key data.**

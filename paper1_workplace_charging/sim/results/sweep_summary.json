@@ -1,0 +1,761 @@
+{
+  "n_decisions": 1200,
+  "n_scenarios": 9,
+  "n_paths": 300,
+  "top15_by_mean_npv": [
+    {
+      "dispatch": "bingo",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.68,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.46,
+      "median_payback_by_scenario": [
+        7.8,
+        8.0,
+        8.4,
+        9.3,
+        9.7,
+        10.3,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.68,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.46,
+      "median_payback_by_scenario": [
+        7.8,
+        8.0,
+        8.4,
+        9.3,
+        9.7,
+        10.3,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_oracle",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.67,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.49,
+      "median_payback_by_scenario": [
+        7.5,
+        7.8,
+        8.2,
+        9.1,
+        9.5,
+        10.1,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_oracle",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.67,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.5,
+      "median_payback_by_scenario": [
+        7.5,
+        7.8,
+        8.2,
+        9.1,
+        9.5,
+        10.1,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_naive",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.65,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.54,
+      "median_payback_by_scenario": [
+        7.5,
+        7.7,
+        8.2,
+        9.1,
+        9.4,
+        10.1,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_naive",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.65,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.56,
+      "median_payback_by_scenario": [
+        7.5,
+        7.7,
+        8.2,
+        9.0,
+        9.4,
+        10.0,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.63,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.65,
+      "median_payback_by_scenario": [
+        7.0,
+        7.2,
+        7.7,
+        8.9,
+        9.3,
+        9.9,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.63,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.65,
+      "median_payback_by_scenario": [
+        7.0,
+        7.3,
+        7.7,
+        8.9,
+        9.3,
+        9.9,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.6,
+      "worst_scenario_npv_lakh": 0.14,
+      "max_regret_lakh": 0.98,
+      "median_payback_by_scenario": [
+        8.8,
+        9.1,
+        9.7,
+        9.7,
+        10.1,
+        10.9,
+        11.5,
+        12.1,
+        13.3
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.6,
+      "worst_scenario_npv_lakh": 0.14,
+      "max_regret_lakh": 0.98,
+      "median_payback_by_scenario": [
+        8.8,
+        9.1,
+        9.7,
+        9.6,
+        10.1,
+        11.0,
+        11.5,
+        12.1,
+        13.3
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_oracle",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.58,
+      "worst_scenario_npv_lakh": 0.15,
+      "max_regret_lakh": 1.03,
+      "median_payback_by_scenario": [
+        8.6,
+        9.0,
+        9.5,
+        9.5,
+        10.1,
+        10.9,
+        11.2,
+        11.9,
+        13.1
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_oracle",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.58,
+      "worst_scenario_npv_lakh": 0.15,
+      "max_regret_lakh": 1.03,
+      "median_payback_by_scenario": [
+        8.6,
+        9.0,
+        9.5,
+        9.6,
+        10.0,
+        10.9,
+        11.1,
+        11.8,
+        13.0
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_naive",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.57,
+      "worst_scenario_npv_lakh": 0.15,
+      "max_regret_lakh": 1.04,
+      "median_payback_by_scenario": [
+        8.6,
+        9.0,
+        9.6,
+        9.6,
+        10.1,
+        10.9,
+        11.1,
+        11.7,
+        13.0
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_naive",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.56,
+      "worst_scenario_npv_lakh": 0.15,
+      "max_regret_lakh": 1.06,
+      "median_payback_by_scenario": [
+        8.6,
+        8.9,
+        9.6,
+        9.6,
+        10.1,
+        10.9,
+        11.1,
+        11.7,
+        13.0
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.56,
+      "worst_scenario_npv_lakh": 0.16,
+      "max_regret_lakh": 1.1,
+      "median_payback_by_scenario": [
+        8.1,
+        8.4,
+        9.1,
+        9.2,
+        9.7,
+        10.5,
+        11.1,
+        11.7,
+        13.0
+      ]
+    }
+  ],
+  "top10_minimax_regret": [
+    {
+      "dispatch": "bingo",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.68,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.46,
+      "median_payback_by_scenario": [
+        7.8,
+        8.0,
+        8.4,
+        9.3,
+        9.7,
+        10.3,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.68,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.46,
+      "median_payback_by_scenario": [
+        7.8,
+        8.0,
+        8.4,
+        9.3,
+        9.7,
+        10.3,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_oracle",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.67,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.49,
+      "median_payback_by_scenario": [
+        7.5,
+        7.8,
+        8.2,
+        9.1,
+        9.5,
+        10.1,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_oracle",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.67,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.5,
+      "median_payback_by_scenario": [
+        7.5,
+        7.8,
+        8.2,
+        9.1,
+        9.5,
+        10.1,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_naive",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.65,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.54,
+      "median_payback_by_scenario": [
+        7.5,
+        7.7,
+        8.2,
+        9.1,
+        9.4,
+        10.1,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_naive",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.65,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.56,
+      "median_payback_by_scenario": [
+        7.5,
+        7.7,
+        8.2,
+        9.0,
+        9.4,
+        10.0,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.63,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.65,
+      "median_payback_by_scenario": [
+        7.0,
+        7.2,
+        7.7,
+        8.9,
+        9.3,
+        9.9,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.63,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.65,
+      "median_payback_by_scenario": [
+        7.0,
+        7.3,
+        7.7,
+        8.9,
+        9.3,
+        9.9,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 5,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.47,
+      "worst_scenario_npv_lakh": -0.38,
+      "max_regret_lakh": 0.67,
+      "median_payback_by_scenario": [
+        8.4,
+        8.6,
+        9.0,
+        10.4,
+        10.9,
+        11.7,
+        ">15",
+        ">15",
+        ">15"
+      ]
+    },
+    {
+      "dispatch": "bingo_ff",
+      "build": "maccready_wind",
+      "weekends": true,
+      "t_emp": 5,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.46,
+      "worst_scenario_npv_lakh": -0.38,
+      "max_regret_lakh": 0.68,
+      "median_payback_by_scenario": [
+        8.3,
+        8.6,
+        9.1,
+        10.4,
+        10.9,
+        11.7,
+        ">15",
+        ">15",
+        ">15"
+      ]
+    }
+  ],
+  "best_per_scenario": {
+    "elasticity 0.04, export ₹3.1": {
+      "dispatch": "bingo",
+      "build": "fixed_25",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 14,
+      "mean_median_npv_lakh": 0.21,
+      "worst_scenario_npv_lakh": -1.63,
+      "max_regret_lakh": 1.88,
+      "median_payback_by_scenario": [
+        7.3,
+        7.5,
+        7.8,
+        12.2,
+        12.7,
+        13.5,
+        ">15",
+        ">15",
+        ">15"
+      ]
+    },
+    "elasticity 0.04, export ₹3.3": {
+      "dispatch": "bingo",
+      "build": "fixed_25",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 14,
+      "mean_median_npv_lakh": 0.21,
+      "worst_scenario_npv_lakh": -1.63,
+      "max_regret_lakh": 1.88,
+      "median_payback_by_scenario": [
+        7.3,
+        7.5,
+        7.8,
+        12.2,
+        12.7,
+        13.5,
+        ">15",
+        ">15",
+        ">15"
+      ]
+    },
+    "elasticity 0.04, export ₹3.6": {
+      "dispatch": "bingo",
+      "build": "fixed_25",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 14,
+      "mean_median_npv_lakh": 0.21,
+      "worst_scenario_npv_lakh": -1.63,
+      "max_regret_lakh": 1.88,
+      "median_payback_by_scenario": [
+        7.3,
+        7.5,
+        7.8,
+        12.2,
+        12.7,
+        13.5,
+        ">15",
+        ">15",
+        ">15"
+      ]
+    },
+    "elasticity 0.08, export ₹3.1": {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.63,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.65,
+      "median_payback_by_scenario": [
+        7.0,
+        7.2,
+        7.7,
+        8.9,
+        9.3,
+        9.9,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    "elasticity 0.08, export ₹3.3": {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.63,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.65,
+      "median_payback_by_scenario": [
+        7.0,
+        7.2,
+        7.7,
+        8.9,
+        9.3,
+        9.9,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    "elasticity 0.08, export ₹3.6": {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 12,
+      "mean_median_npv_lakh": 0.63,
+      "worst_scenario_npv_lakh": -0.16,
+      "max_regret_lakh": 0.65,
+      "median_payback_by_scenario": [
+        7.0,
+        7.2,
+        7.7,
+        8.9,
+        9.3,
+        9.9,
+        14.9,
+        ">15",
+        ">15"
+      ]
+    },
+    "elasticity 0.12, export ₹3.1": {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.56,
+      "worst_scenario_npv_lakh": 0.16,
+      "max_regret_lakh": 1.1,
+      "median_payback_by_scenario": [
+        8.1,
+        8.4,
+        9.1,
+        9.2,
+        9.7,
+        10.5,
+        11.1,
+        11.7,
+        13.0
+      ]
+    },
+    "elasticity 0.12, export ₹3.3": {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.56,
+      "worst_scenario_npv_lakh": 0.16,
+      "max_regret_lakh": 1.1,
+      "median_payback_by_scenario": [
+        8.1,
+        8.4,
+        9.1,
+        9.2,
+        9.7,
+        10.5,
+        11.1,
+        11.7,
+        13.0
+      ]
+    },
+    "elasticity 0.12, export ₹3.6": {
+      "dispatch": "bingo",
+      "build": "fixed_15",
+      "weekends": true,
+      "t_emp": 6,
+      "t_stu": 10,
+      "mean_median_npv_lakh": 0.56,
+      "worst_scenario_npv_lakh": 0.16,
+      "max_regret_lakh": 1.1,
+      "median_payback_by_scenario": [
+        8.1,
+        8.4,
+        9.1,
+        9.2,
+        9.7,
+        10.5,
+        11.1,
+        11.7,
+        13.0
+      ]
+    }
+  },
+  "main_effects_mean_npv_lakh": {
+    "dispatch": {
+      "bingo": -1.19,
+      "bingo_ff": -1.21,
+      "ffactor": -2.25,
+      "sawec": -2.24,
+      "uncontrolled": -2.44
+    },
+    "build": {
+      "fixed_15": -1.13,
+      "fixed_25": -1.43,
+      "fixed_35": -1.97,
+      "fixed_50": -2.98,
+      "fixed_65": -4.03,
+      "maccready_naive": -1.13,
+      "maccready_oracle": -1.12,
+      "maccready_wind": -1.12
+    },
+    "weekends": {
+      "False": -2.51,
+      "True": -1.22
+    },
+    "t_emp": {
+      "4": -2.26,
+      "5": -1.86,
+      "6": -1.47
+    },
+    "t_stu": {
+      "10": -1.66,
+      "12": -1.62,
+      "14": -1.81,
+      "6": -2.32,
+      "8": -1.91
+    }
+  },
+  "share_decisions_positive_in_all_scenarios": 0.013
+}
