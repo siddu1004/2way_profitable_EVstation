@@ -1,0 +1,2 @@
+{"sol":{"slow":[0.07,0.8,0.08],"market_proxy":[0.2181,1,0.08],"rapid":[0.35,1.15,0.06],"quiet_weekends":[0.2181,0.35,0.08],"price_sensitive":[0.2181,1,0.14]},
+"luna":{"slow":[0.1,0.75,0.1],"market_proxy":[0.2181,1,0.08],"rapid":[0.35,1.05,0.06],"quiet_weekends":[0.16,0.35,0.09],"price_sensitive":[0.22,0.85,0.14]}}

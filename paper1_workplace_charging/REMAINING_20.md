@@ -1,3 +1,5 @@
+> **Historical draft review.** Start with the [integrated paper and results](README.md). The original notes below predate the annual simulation. Tariff and subsidy figures in these notes are unverified and should not be used for billing.
+
 # Paper 1 — what's left (the remaining 20%)
 
 Draft reviewed: ChatGPT share (IEEE-format manuscript, sections I–XI + 8 refs + 5 plots).
@@ -39,3 +41,4 @@ See `sim/RESULTS.md`: aviation-inspired algorithms (F-factor, bingo fuel, MacCre
 
 ## Suggested order
 A1 → A2–A5 → B6 (code) → B7–B10 → C12–C14. A1 is the biggest change.
+

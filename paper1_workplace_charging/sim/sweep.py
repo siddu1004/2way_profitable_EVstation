@@ -1,188 +1,145 @@
-"""Full-factorial sweep: every algorithm x tariff x operating choice, under uncertainty.
-
-DECISIONS (what the campus chooses), 1,200 combinations:
-  dispatch : uncontrolled | sawec | ffactor | bingo | bingo_ff
-  build    : fixed 15/25/35/50/65 sockets | maccready_wind | maccready_naive | maccready_oracle
-  t_emp    : employee price ₹4 / ₹5 / ₹6 per kWh
-  t_stu    : student price ₹6 / 8 / 10 / 12 / 14 per kWh
-  weekends : operate on weekends/holidays (hostel students) or not
-SCENARIOS (what the campus can't control), 9 combinations:
-  elasticity   : student demand drop of 4 / 8 / 12 % per ₹1 above ₹6
-  export value : ₹3.1 / 3.3 / 3.6 per kWh (TNERC net feed-in range)
-Each (decision, scenario) is evaluated on the same 300 student-adoption paths
-(common random numbers), 15 years, 9% discount rate.
-
-Ranking: (1) mean over scenarios of the median NPV; (2) minimax regret, i.e.
-the decision whose worst-case shortfall vs the best decision in each scenario
-is smallest (robust choice). ALL INPUTS ARE ILLUSTRATIVE.
-"""
+"""Full factorial comparison. Run python sweep.py in sim/."""
 import csv
-import itertools
 import json
-
+from itertools import product
+from multiprocessing import Pool
 import numpy as np
+import wind_algorithms as w
 
-import wind_algorithms as wa
-
-DISPATCH = ["uncontrolled", "sawec", "ffactor", "bingo", "bingo_ff"]
-FIXED = [15, 25, 35, 50, 65]
-BUILDS = [f"fixed_{s}" for s in FIXED] + ["maccready_wind", "maccready_naive", "maccready_oracle"]
-T_EMP = [4, 5, 6]
-T_STU = [6, 8, 10, 12, 14]
-WEEKENDS = [False, True]
-ELASTICITY = [0.04, 0.08, 0.12]
-EXPORT = [3.1, 3.3, 3.6]
-N_PATHS = 300
-S_OPTS = np.array(wa.S_GRID)
-O_GRID = np.array(wa.O_GRID, float)
-M_CRF = wa.DISC / (1 - (1 + wa.DISC) ** -5)
+POL = ['uncontrolled', 'sawec', 'ffactor', 'bingo', 'bingo_ff']
+S = np.array(w.S_GRID[:5])
+BUILD = [str(s) for s in S] + ['drift', 'naive', 'oracle']
+SC = list(product([.04,.08,.12], [3.1,3.3,3.6]))
+OUT = w.OUT
+N = 300
+Y = w.YEARS
 
 
-def build_tables():
-    """kWh components over O_GRID for each (dispatch, sockets, weekends)."""
-    tab = {}
-    for pol, S, wk in itertools.product(DISPATCH, wa.S_GRID, WEEKENDS):
-        rows = []
-        for o in wa.O_GRID:
-            key = (S, o, pol, wk)
-            if key not in wa.CACHE:
-                wa.CACHE[key] = wa.simulate_year(S, o, pol, wk)
-            r = wa.CACHE[key]
-            rows.append([r["emp_kwh"], r["delivered_kwh"] - r["emp_kwh"], r["solar_kwh"], r["grid_kwh"]])
-        tab[(pol, S, wk)] = np.array(rows, float).T          # shape (4, len(O_GRID))
-    return tab
+def annual(args):
+    p, weekend, size, demand = args
+    return w.simulate_year(size, demand, p, weekend, detailed=True)
 
 
-def margin(tab, pol, S, wk, O, t_emp, t_stu, exp_v):
-    """Vectorised annual margin for array O of daily student users."""
-    O = np.clip(O, 0, O_GRID[-1])
-    e, s, sol, g = (np.interp(O, O_GRID, row) for row in tab[(pol, S, wk)])
-    return t_emp * e + t_stu * s - exp_v * sol - wa.GRID_COST * g - wa.opex(S)
+def prepare():
+    jobs = list(product(POL, [False,True], S.tolist(), w.O_GRID))
+    with Pool(5) as pool:
+        data = np.array(pool.map(annual, jobs))
+    assert np.allclose(data[:,0]+data[:,1], data[:,2]+data[:,3])
+    assert (data[:,0] <= data[:,4]+1e-6).all()
+    np.save(OUT/'annual.npy', data.reshape(5,2,len(S),len(w.O_GRID),5))
 
 
-def evaluate(tab, paths, pol, build, wk, t_emp, t_stu, exp_v, d):
-    """Return NPV and discounted payback arrays over paths for one decision+scenario."""
-    O_true = paths * d                                   # (P, Y) students after price response
-    P, Y = O_true.shape
-    capex = np.zeros((P, Y + 1))
-    marg = np.zeros((P, Y))
-    if build.startswith("fixed_"):
-        S = int(build.split("_")[1])
-        capex[:, 0] = wa.capex(S)
-        marg[:] = margin(tab, pol, S, wk, O_true, t_emp, t_stu, exp_v)
-    else:
-        mode = build.split("_")[1]
-        S_prev = np.zeros(P, int)
-        g_hat = np.full(P, 0.5)
-        o_prev = None
-        for y in range(Y):
-            if mode == "oracle":
-                O_fc = O_true[:, y]
-            elif o_prev is None:
-                O_fc = np.full(P, 10.0 * d)
-            elif mode == "wind":
-                O_fc = o_prev * (1 + g_hat)
-            else:                                          # naive persistence
-                O_fc = o_prev
-            obj = np.stack([margin(tab, pol, s, wk, O_fc, t_emp, t_stu, exp_v)
-                            - M_CRF * wa.CAPEX_PER_SOCKET * (s - S_prev)
-                            - np.where(S_prev == 0, M_CRF * wa.CAPEX_FIXED, 0.0)
-                            for s in S_OPTS], axis=1)
-            obj[S_OPTS[None, :] < S_prev[:, None]] = -np.inf
-            S_new = S_OPTS[np.argmax(obj, axis=1)]
-            capex[:, y] = np.where(S_prev == 0, wa.capex(S_new), wa.CAPEX_PER_SOCKET * (S_new - S_prev))
-            for s in S_OPTS:
-                m = S_new == s
-                if m.any():
-                    marg[m, y] = margin(tab, pol, int(s), wk, O_true[m, y], t_emp, t_stu, exp_v)
-            if mode == "wind" and o_prev is not None:
-                safe = np.where(o_prev > 0, o_prev, 1)
-                g_hat += 0.5 * ((O_true[:, y] / safe - 1) - g_hat)
-            o_prev = O_true[:, y]
-            S_prev = S_new
-    cf = -capex
-    cf[:, 1:] += marg
-    cum = np.cumsum(cf * (1 + wa.DISC) ** -np.arange(Y + 1), axis=1)
-    npv = cum[:, -1]
-    pb = np.full(P, np.nan)
-    for t in range(1, Y + 1):
-        hit = np.isnan(pb) & (cum[:, t] >= 0) & (cum[:, t - 1] < 0)
-        pb[hit] = t - 1 + (-cum[hit, t - 1]) / (cum[hit, t] - cum[hit, t - 1])
-    return npv, pb
+def interp(table, x):
+    i = np.clip(np.searchsorted(w.O_GRID, x), 1, len(w.O_GRID)-1)
+    grid = np.asarray(w.O_GRID)
+    a = np.clip((x-grid[i-1])/(grid[i]-grid[i-1]),0,1)
+    return table[:,i-1]*(1-a) + table[:,i]*a
 
 
-def main():
-    tab = build_tables()
+def evaluate(data, paths, emp, stu, slope, export):
+    actual = paths * max(0,1-slope*(stu-6))
+    e, u, pv, g, need = data.transpose(2,0,1)
+    net = emp*e + stu*u - export*pv - w.GRID_COST*g - w.opex(S[:,None])
+    cash = interp(net, actual)
+    delivered = interp(e,actual)
+    requested = interp(need,actual)
+    lag = np.full_like(actual,10.)
+    lag[:,1:] = actual[:,:-1]
+    drift = lag.copy()
+    growth = .5
+    for y in range(1,Y):
+        if y > 1:
+            growth = .5*(growth+actual[:,y-1]/np.maximum(actual[:,y-2],1e-9)-1)
+        drift[:,y] *= 1+growth
+    crf = w.DISC/(1-(1+w.DISC)**-5)
+    df = (1+w.DISC)**-np.arange(Y,dtype=float)
+    ii, jj = np.arange(N)[:,None], np.arange(Y)
+    for b, name in enumerate(BUILD):
+        if b < len(S):
+            idx = np.full(actual.shape,b)
+        else:
+            forecast = dict(drift=drift, naive=lag, oracle=actual)[name]
+            score = interp(net,forecast)-crf*w.capex(S[:,None,None])
+            idx = np.zeros_like(actual,dtype=int)
+            for y in range(Y):
+                if y:
+                    score[:,:,y][np.arange(len(S))[:,None]<idx[:,y-1]] = -np.inf
+                idx[:,y] = score[:,:,y].argmax(axis=0)
+        sel = idx, ii, jj
+        costs = np.diff(w.capex(S[idx]),axis=1,prepend=0)
+        assert (costs>=0).all()
+        cum = np.cumsum((cash[sel]/(1+w.DISC)-costs)*df,axis=1)
+        npv = cum[:,-1]
+        # Last unrecovered year-end, with fractional recovery in the next year.
+        last = np.where(cum<0,jj,-1).max(axis=1)
+        prev = np.where(last<0,-costs[:,0],cum[np.arange(N),last])
+        end = cum[np.arange(N),np.minimum(last+1,Y-1)]
+        pb = last+1+(-prev)/np.maximum(end-prev,1e-10)
+        med = np.median(np.where(npv<0,100,pb))
+        lo,mid,hi = np.percentile(npv,[10,50,90])
+        yield dict(build=name, p10=round(lo), npv=round(mid), p90=round(hi),
+                   positive=round(float((npv>0).mean()),4),
+                   payback=round(float(med),2) if med<=Y else '>15',
+                   served=round(float(np.median(delivered[sel].sum(1)/requested[sel].sum(1))),4),
+                   final_sockets=int(np.median(S[idx[:,-1]])))
+
+
+def run():
+    data = np.load(OUT/'annual.npy')
     rng = np.random.default_rng(2026)
-    paths = np.array([wa.adoption_path(rng) for _ in range(N_PATHS)])
+    paths = np.array([w.adoption_path(rng) for _ in range(N)])
+    rows = []
+    for i, wk, emp, stu, (slope, export) in product(range(5),range(2),range(4,7),range(6,15,2),SC):
+        for r in evaluate(data[i,wk], paths, emp, stu, slope, export):
+            rows.append(dict(policy=POL[i], weekend=wk, employee=emp, student=stu,
+                             slope=slope, export=export, **r))
+    with (OUT/'sweep_all.csv').open('w',newline='') as f:
+        writer = csv.DictWriter(f,fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
 
-    decisions = list(itertools.product(DISPATCH, BUILDS, WEEKENDS, T_EMP, T_STU))
-    scenarios = list(itertools.product(ELASTICITY, EXPORT))
-    med_npv = np.zeros((len(decisions), len(scenarios)))
-    med_pb = np.zeros_like(med_npv)
-    p10_npv = np.zeros_like(med_npv)
-    for i, (pol, build, wk, te, ts) in enumerate(decisions):
-        for j, (el, ex) in enumerate(scenarios):
-            d = max(0.0, 1 - el * (ts - 6))
-            npv, pb = evaluate(tab, paths, pol, build, wk, te, ts, ex, d)
-            med_npv[i, j] = np.median(npv)
-            p10_npv[i, j] = np.percentile(npv, 10)
-            med_pb[i, j] = np.median(np.where(np.isnan(pb), 99, pb))
 
-    regret = med_npv.max(axis=0, keepdims=True) - med_npv
-    max_regret = regret.max(axis=1)
-    mean_npv = med_npv.mean(axis=1)
-    worst_npv = med_npv.min(axis=1)
-
-    with open(wa.OUT / "sweep_all.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["dispatch", "build", "weekends", "t_emp", "t_stu", "mean_median_npv", "worst_median_npv",
-                    "mean_p10_npv", "max_regret", "median_payback_mean_over_scenarios"])
-        for i, (pol, build, wk, te, ts) in enumerate(decisions):
-            pbm = np.mean(med_pb[i])
-            w.writerow([pol, build, wk, te, ts, round(mean_npv[i]), round(worst_npv[i]),
-                        round(p10_npv[i].mean()), round(max_regret[i]), round(pbm, 2) if pbm < 99 else ">15"])
-
-    def describe(i):
-        pol, build, wk, te, ts = decisions[i]
-        pb = med_pb[i]
-        return dict(dispatch=pol, build=build, weekends=wk, t_emp=te, t_stu=ts,
-                    mean_median_npv_lakh=round(mean_npv[i] / 1e5, 2),
-                    worst_scenario_npv_lakh=round(worst_npv[i] / 1e5, 2),
-                    max_regret_lakh=round(max_regret[i] / 1e5, 2),
-                    median_payback_by_scenario=[round(float(x), 1) if x < 99 else ">15" for x in pb])
-
-    top_npv = np.argsort(-mean_npv)[:15]
-    top_robust = np.argsort(max_regret)[:10]
-    effects = {}
-    for k, name in enumerate(["dispatch", "build", "weekends", "t_emp", "t_stu"]):
-        levels = sorted({dd[k] for dd in decisions}, key=lambda v: str(v))
-        effects[name] = {str(lv): round(float(np.mean([mean_npv[i] for i, dd in enumerate(decisions)
-                                                       if dd[k] == lv])) / 1e5, 2) for lv in levels}
-    best_per_scen = {f"elasticity {el:.2f}, export ₹{ex}": describe(int(np.argmax(med_npv[:, j])))
-                     for j, (el, ex) in enumerate(scenarios)}
-    out = dict(n_decisions=len(decisions), n_scenarios=len(scenarios), n_paths=N_PATHS,
-               top15_by_mean_npv=[describe(i) for i in top_npv],
-               top10_minimax_regret=[describe(i) for i in top_robust],
-               best_per_scenario=best_per_scen, main_effects_mean_npv_lakh=effects,
-               share_decisions_positive_in_all_scenarios=round(float((worst_npv > 0).mean()), 3))
-    (wa.OUT / "sweep_summary.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
-
-    import matplotlib
-    matplotlib.use("Agg")
+def summarize():
+    import pandas as pd
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(1, 5, figsize=(20, 4.2), sharey=True)
-    for a, (name, lv) in zip(ax, effects.items()):
-        a.bar(range(len(lv)), list(lv.values()))
-        a.set_xticks(range(len(lv)), list(lv), rotation=45, ha="right", fontsize=8)
-        a.axhline(0, c="k", lw=.8)
-        a.set_title(name)
-    ax[0].set_ylabel("Mean NPV over all other factors (₹ lakh)")
-    fig.suptitle("Main effects across 1,200 decisions x 9 scenarios x 300 paths (simulated)")
-    fig.tight_layout()
-    fig.savefig(wa.OUT / "sweep_main_effects.png", dpi=150)
-    print(json.dumps(out, indent=1, ensure_ascii=False))
+    df = pd.read_csv(OUT/'sweep_all.csv')
+    keys = ['policy','weekend','employee','student','build']
+    sc = ['slope','export']
+    assert len(df)==10800 and not df.duplicated(keys+sc).any()
+    assert df.served.between(0,1).all()
+    d = df[df.build!='oracle'].copy()
+    d['regret'] = d.groupby(sc).npv.transform('max').clip(lower=0)-d.npv
+    ranks = d.groupby(keys).agg(max_regret=('regret','max'), worst=('npv','min'),
+                                median=('npv','median')).reset_index()
+    central = d[(d.slope==.08)&(d.export==3.3)]
+    best = central.loc[central.groupby('policy').npv.idxmax()]
+    summary = dict(scenario_winners=d.loc[d.groupby(sc).npv.idxmax()].to_dict('records'),
+                   central=best.to_dict('records'),
+                   minimax=ranks.nsmallest(1,'max_regret').to_dict('records')[0],
+                   maximin=ranks.nlargest(1,'worst').to_dict('records')[0])
+    (OUT/'sweep_summary.json').write_text(json.dumps(summary,indent=2))
+    fig, axes = plt.subplots(1,2,figsize=(11,4.7),layout='constrained')
+    for slope, group in d[(d.export==3.3)&(d.weekend==1)].groupby('slope'):
+        curve = group.groupby('student').npv.max()/1000
+        axes[0].plot(curve.index,curve,marker='o',label=f'{slope:.0%} per rupee')
+    axes[0].set(title='Best campus return at each price', xlabel='Student price (INR/kWh)',
+                ylabel='Median 15-year NPV (thousand INR)',xticks=range(6,15,2))
+    axes[0].legend(frameon=False)
+    names = ['Solar only','Solar + alert','Grid backup + alert','Grid backup','Immediate']
+    axes[1].barh(names,best.npv/1000,color=['#087d72','#087d72','#456395','#456395','#bb5537'])
+    for i, row in enumerate(best.itertuples()):
+        axes[1].text(max(row.npv/1000,0)+2,i,f'{row.served:.1%}',va='center')
+    axes[1].set(title='Employee energy served (%) by policy',xlim=(-10,100),
+                xlabel='Median 15-year NPV (thousand INR)')
+    axes[1].invert_yaxis()
+    axes[0].axhline(0,color='gray',lw=.7)
+    axes[1].axvline(0,color='gray',lw=.7)
+    fig.suptitle('Synthetic campus  |  Export credit INR 3.30/kWh  |  Right panel uses 8% demand loss per rupee')
+    fig.savefig(OUT/'sweep_main_effects.png',dpi=170)
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    prepare()
+    run()
+    summarize()

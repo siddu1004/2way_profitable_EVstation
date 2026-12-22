@@ -1,0 +1,79 @@
+[
+  {
+    "points": 5,
+    "kW": 0.9,
+    "pro_only": 27495,
+    "partial_new": 58585,
+    "year_at_50k": ">15",
+    "recovered_by_7_at_50k": 0,
+    "median_NPV": -14933,
+    "seven_year_budget_at_median": 1925,
+    "seven_year_budget_at_90pct": -1633
+  },
+  {
+    "points": 6,
+    "kW": 0.9,
+    "pro_only": 32994,
+    "partial_new": 70302,
+    "year_at_50k": 13,
+    "recovered_by_7_at_50k": 0,
+    "median_NPV": 15534,
+    "seven_year_budget_at_median": 14003,
+    "seven_year_budget_at_90pct": 9653
+  },
+  {
+    "points": 7,
+    "kW": 0.9,
+    "pro_only": 38493,
+    "partial_new": 82019,
+    "year_at_50k": 11,
+    "recovered_by_7_at_50k": 0,
+    "median_NPV": 38499,
+    "seven_year_budget_at_median": 19854,
+    "seven_year_budget_at_90pct": 14751
+  },
+  {
+    "points": 8,
+    "kW": 0.9,
+    "pro_only": 43992,
+    "partial_new": 93736,
+    "year_at_50k": 10,
+    "recovered_by_7_at_50k": 0,
+    "median_NPV": 59616,
+    "seven_year_budget_at_median": 27220,
+    "seven_year_budget_at_90pct": 21671
+  },
+  {
+    "points": 9,
+    "kW": 0.5,
+    "pro_only": 49491,
+    "partial_new": 105453,
+    "year_at_50k": 12,
+    "recovered_by_7_at_50k": 0,
+    "median_NPV": 28974,
+    "seven_year_budget_at_median": 10922,
+    "seven_year_budget_at_90pct": 5837
+  },
+  {
+    "points": 12,
+    "kW": 0.5,
+    "pro_only": 65988,
+    "partial_new": 140604,
+    "year_at_50k": 9,
+    "recovered_by_7_at_50k": 0,
+    "median_NPV": 77435,
+    "seven_year_budget_at_median": 29590,
+    "seven_year_budget_at_90pct": 23657
+  },
+  {
+    "points": 15,
+    "kW": 0.5,
+    "pro_only": 82485,
+    "partial_new": 175755,
+    "year_at_50k": 8,
+    "recovered_by_7_at_50k": 15,
+    "median_NPV": 116809,
+    "seven_year_budget_at_median": 38195,
+    "seven_year_budget_at_90pct": 31317
+  }
+]

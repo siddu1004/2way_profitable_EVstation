@@ -1,0 +1,275 @@
+[
+  {
+    "initial": 19,
+    "reference": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        19.0,
+        41.7,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 178714,
+      "by_seven": 86,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 8
+    },
+    "half_weekend": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        19.0,
+        41.7,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 81848,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        19.0,
+        41.7,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": -33126,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  {
+    "initial": 20,
+    "reference": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        20.0,
+        43.9,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 187784,
+      "by_seven": 148,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 8
+    },
+    "half_weekend": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        20.0,
+        43.9,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 88726,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 10
+    },
+    "sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        20.0,
+        43.9,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": -29996,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  {
+    "initial": 21,
+    "reference": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        21.0,
+        46.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 196334,
+      "by_seven": 222,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "half_weekend": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        21.0,
+        46.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 94680,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        21.0,
+        46.1,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": -27047,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  {
+    "initial": 22,
+    "reference": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        22.0,
+        48.3,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 204109,
+      "by_seven": 274,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "half_weekend": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        22.0,
+        48.3,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 100737,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        22.0,
+        48.3,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": -24245,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  {
+    "initial": 24,
+    "reference": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        24.0,
+        52.6,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 218901,
+      "by_seven": 297,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "half_weekend": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        24.0,
+        52.6,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 112021,
+      "by_seven": 0,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 9
+    },
+    "sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        24.0,
+        52.6,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": -18988,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  {
+    "initial": 25,
+    "reference": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        25.0,
+        54.8,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 225683,
+      "by_seven": 299,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "half_weekend": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        25.0,
+        54.8,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 117324,
+      "by_seven": 6,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 8
+    },
+    "sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        25.0,
+        54.8,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": -16703,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  },
+  {
+    "initial": 30,
+    "reference": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        30.0,
+        65.8,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 256191,
+      "by_seven": 300,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 6
+    },
+    "half_weekend": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        30.0,
+        65.8,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": 140416,
+      "by_seven": 206,
+      "positive_paths": 300,
+      "median_discounted_recovery_year": 7
+    },
+    "sensitive": {
+      "median_potential_visits_y1_y5_y10_y15": [
+        30.0,
+        65.8,
+        80.0,
+        80.0
+      ],
+      "median_NPV_INR": -7064,
+      "by_seven": 0,
+      "positive_paths": 0,
+      "median_discounted_recovery_year": ">15"
+    }
+  }
+]
