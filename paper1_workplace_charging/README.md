@@ -2,7 +2,7 @@
 
 **A simulation study of electric two-wheelers in Coimbatore, Tamil Nadu**
 
-[Original IEEE draft](https://chatgpt.com/share/6b27cb0c-9328-83ee-9044-d27caf9e4612) · [Reproduce the comparisons](sim/integrated.py) · [Numerical results](sim/results/integrated.json)
+[Original IEEE draft](https://chatgpt.com/share/6b27cb0c-9328-83ee-9044-d27caf9e4612) · [Manuscript map: keep / revise / add](MANUSCRIPT_MAP.md) · [Reproduce the comparisons](sim/integrated.py) · [Numerical results](sim/results/integrated.json)
 
 ## Original question
 
