@@ -1,0 +1,443 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{textcomp}
+\IfFileExists{tfrupee.sty}{\usepackage{tfrupee}}{\providecommand{\rupee}{Rs.\,}}
+\graphicspath{{figs/}}
+\begin{document}
+\title{Size Once, Price Every Fifteen Minutes: Payback-Constrained Sizing and Online Price Learning for Solar--Battery Two-Wheeler Charging Hubs in Tamil Nadu}
+\author{\IEEEauthorblockN{V. S. Sai Siddardh, [Co-author names], and Dr. Anu [Surname]}
+\IEEEauthorblockA{[Department], [Institution], [City], Tamil Nadu, India\\ {}[email addresses]}}
+\maketitle
+\begin{abstract}
+Small charging hubs for electric two- and three-wheelers are the cheapest way to electrify India's most common vehicles, yet investors ask a single question: will the money come back within seven years? This paper answers it for Tamil Nadu with a two-layer framework. Layer 1 fixes the hardware (sockets, rooftop PV, LFP battery and sanctioned load) by minimising a negative-dimension decay fragility score, in which thirteen uncertainties are ranked by their effect on payback and weighted by a halving series, plus a penalty for missing the seven-year target across random years. Layer 2 sets the charging price every 15 minutes and learns how customers respond to price with a decay-adaptive learner (DAC-L) that probes $\pm$\rupee{}1. Inputs are calibrated to TNERC Tariff Order 6 of 2025, NASA POWER irradiance for four cities, 18,061 Shenzhen chargers (price elasticity -0.40) and 2,631 Tamil Nadu stations. Over a 292,144-kit design space, a genetic algorithm finds a \rupee{}5.6 L kit with a median discounted payback of 4.9 years that meets the target in 86\% of random years, against 7.3 years and 38\% for a deterministic MILP. Dynamic pricing shortens payback from 7.6 to 6.4 years for the same kit, and DAC-L recovers 80--100\% of the value of knowing the true price response. Grid-side checks show that, on a shared 100 kVA transformer, a fixed-price hub doubles insulation ageing (59 to 128 equivalent hours per year), and that pricing with a 10 kWh battery and an evening import cap brings it back to 97 hours.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Electric two-wheeler charging, solar PV, battery storage, sizing, payback, dynamic pricing, online learning, metaheuristics, transformer ageing, Tamil Nadu
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+Two-wheelers and autorickshaws make up most of India's vehicle fleet, and in Tamil Nadu they carry commuters, students and a fast-growing fleet of delivery riders. Their batteries are small (2--6 kWh), so they can charge from ordinary AC sockets at a hub that costs a fraction of a car fast-charger. The barrier is commercial rather than technical: an owner who borrows \rupee{}5--15 lakh wants the money back within about seven years, before the chargers and the battery need replacing. A design that pays back in a typical year can still fail in a monsoon year, in a year with fewer riders, or when a competitor opens next door.
+
+Recent planning work has moved towards rigorous uncertainty models: distributionally robust planning of renewable-powered fast-charging stations under decision-dependent EV diffusion \cite{li24}, Stackelberg pricing with traffic equilibrium solved by conic relaxation \cite{zeng24}, bilevel highway charger planning with user equilibrium \cite{wang24}, and real-options valuation showing that delayed, staged investment is often the rational response to demand risk \cite{dim23}. These methods target car fast-charging on large networks, assume that price response is known, and report a cost or a point estimate of payback. A small two-wheeler hub owner needs something different: a kit that keeps the seven-year promise across many plausible years, and a controller that keeps earning after the hardware is fixed, even when nobody knows how price-sensitive the local riders are.
+
+This paper separates the two decisions in time, as Fig.~\ref{fig:framework} shows. The hardware is sized once; the price is set every 15 minutes. The contributions are:
+
+\begin{enumerate}
+\item A negative-dimension decay fragility score that ranks thirteen uncertainties by their effect on payback and weights them by a halving series, combined with a seven-year penalty over random years, used to size the hub (Section III-D).
+\item A head-to-head comparison of a genetic algorithm, particle swarm, simulated annealing and random search on a 292,144-kit space against a deterministic mixed-integer linear program (MILP), under one evaluation budget.
+\item DAC-L, an online learner that probes prices by $\pm$\rupee{}1 and remembers its weekly estimates through the same decay kernel, so that dynamic pricing keeps working when the true price response is unknown or drifts.
+\item Calibration to public data (TNERC tariff, NASA POWER, 18,061 Shenzhen chargers, Tamil Nadu station prices) and grid-side checks drawn from IEEE practice: an M/M/s/K queue for socket count and IEEE C57.91/C57.110 transformer ageing on a shared distribution transformer.
+\end{enumerate}
+Section II describes the system and data, Section III the methods, Section IV the results, and Sections V--VI discuss limitations and conclude.
+
+
+\section{System and Data}
+
+\subsection{Hub topology}
+The reference hub (Fig.~\ref{fig:topology}) has ten 230 V AC sockets (1.2 kW for two-wheelers, 3 kW for autos), 10 kWp of rooftop PV, a 10 kWh LFP battery on a bidirectional inverter, and a 15 kW LT sanction from a 100 kVA distribution transformer shared with homes on the same feeder. The sockets follow IEC 61851 \cite{iec61851} and report to an OCPP 2.0.1 back end \cite{ocpp}; the inverters follow IEEE 1547 \cite{ieee1547}. An AC-coupled bus is assumed because the loads are AC sockets. A DC-coupled bus would save one conversion stage for battery-to-vehicle energy but needs DC chargers, which two-wheelers rarely accept.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{topology.png}
+\caption{Reference hub. PV and battery share a 415 V AC bus with the sockets; the grid connection is a 15 kW sanction from a 100 kVA transformer that also supplies nearby homes. The controller sends a price signal every 15 minutes.}
+\label{fig:topology}
+\end{figure}
+
+
+\subsection{Grid tariff}
+TNERC Tariff Order 6 of 2025 \cite{tnerc} prices EV charging by time of day (Fig.~\ref{fig:tariff}): \rupee{}6.50/kWh from 09:00 to 16:00, \rupee{}9.75/kWh from 06:00 to 09:00 and 18:00 to 22:00, and \rupee{}8.10/kWh otherwise, plus 5\% electricity tax, a fixed charge of \rupee{}55/kW/month on sanctioned load, and \rupee{}3.30/kWh for exported solar. The cheap solar window overlaps the PV peak, so the evening peak is where storage and pricing can earn money.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{tariff.png}
+\caption{TNERC time-of-day tariff for EV charging (Order 6 of 2025). Shaded bands mark the solar window and the evening peak.}
+\label{fig:tariff}
+\end{figure}
+
+
+\subsection{Demand shape and price response}
+Riders are split into commuters parked all day (30 kWh/day at a flat \rupee{}6), flexible users (60 kWh/day) and public walk-ins such as delivery riders and autos (95 kWh/day). Each class buys less as price rises:
+
+\begin{equation}
+d(p) = \min\!\bigl\{\max\bigl[1 - b\,(p - p_{\mathrm{ref}}),\,0\bigr],\,1.3\bigr\}
+\label{eq:1}
+\end{equation}
+where b is the price sensitivity per rupee and $p_{\mathrm{ref}}$ the class reference price (\rupee{}9.5 flexible, \rupee{}11.5 public). From the ST-EVCDP dataset \cite{stevcdp} of 18,061 Shenzhen chargers, a two-way fixed-effects regression on the zone $\times$ hour panel with zone-bootstrap confidence intervals gives an elasticity of -0.40 (95\% CI -0.64 to -0.21), i.e. b $\approx$ 0.035 per rupee, less than half the 0.08 assumed at the start. The measured hourly shape (Fig.~\ref{fig:demand_profile}) is flatter than the assumed public profile: 41\% of energy is drawn at night. Day-to-day spread is $\sigma$ = 0.20 (log scale) and within-day noise follows AR(1) with $\sigma$ = 0.30 and $\phi$ = 0.94.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{demand_profile.png}
+\caption{Hourly share of daily charging energy: assumed public-rider profile versus the measured profile of 18,061 Shenzhen chargers.}
+\label{fig:demand_profile}
+\end{figure}
+
+
+\subsection{Solar resource and market prices}
+NASA POWER irradiance \cite{nasa} for Chennai, Coimbatore, Madurai and Tiruchirappalli, with a performance ratio of 0.77 and a 3\% tilt gain, gives 1,557 kWh/kWp/yr against 1,497 assumed (Fig.~\ref{fig:solar}). Coimbatore's south-west monsoon dip is the deepest. Of the 2,631 Tamil Nadu stations in a public directory, 889 list a price (Fig.~\ref{fig:tn_prices}); the median is \rupee{}19.5/kWh for AC and \rupee{}21/kWh for DC, far above the \rupee{}13 assumed in our base case (Table~\ref{tab:params}). The model price is therefore conservative.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{solar.png}
+\caption{Monthly PV yield from NASA POWER for four Tamil Nadu cities against the model assumption.}
+\label{fig:solar}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{tn_prices.png}
+\caption{Advertised charging prices of Tamil Nadu stations, AC ($\leq$22 kW) and DC (>22 kW). The dashed line is the base-case model price.}
+\label{fig:tn_prices}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Main Model Parameters}
+\label{tab:params}
+\footnotesize
+\begin{tabular}{@{}p{0.24\columnwidth}p{0.70\columnwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Time grid & 365 days $\times$ 96 steps of 15 min, vectorised over days \\
+Tariff & \rupee{}6.50 / 8.10 / 9.75 per kWh, +5\% tax, \rupee{}55/kW/month, export \rupee{}3.30 \\
+Demand & Commuters 30, flexible 60, public 95 kWh/day; patience 1.5 h \\
+Price response & b = 0.08/\rupee{} (assumed), 0.035/\rupee{} (measured, range 0.018--0.055) \\
+Battery & LFP, round-trip $\eta$ = 0.95, 20\% reserve, half replaced in year 10 \\
+Capex & AC socket \rupee{}18k, DC \rupee{}2 L, PV \rupee{}40k/kWp, BESS \rupee{}28k/kWh, fixed \rupee{}2.2 L \\
+Finance & 9\% discount rate, 15 years, O\&M 1.5\%/yr, fees 2\% \\
+Target & Discounted payback $\leq$ 7 years \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+
+\subsection{Two-layer framework}
+Fig.~\ref{fig:framework} summarises the method. The real-data layer feeds a year simulator that is shared by both layers. Layer 1 searches the hardware space once; Layer 2 runs inside every simulated year, so each candidate kit is judged with the controller it will actually have. Validation covers random years, 24 named stress tests, a queue check and transformer ageing.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{framework.png}
+\caption{Two-layer framework. Hardware is sized once against the decay fragility score; price and battery are controlled every 15 minutes; both are validated on the same year simulator.}
+\label{fig:framework}
+\end{figure}
+
+
+\subsection{Year simulator and dispatch}
+Each 15-minute step follows Fig.~\ref{fig:dispatch_flow}. The controller first picks the price, riders arrive and queue for up to 1.5 h, and the load is served from PV first. The battery may discharge above a 20\% reserve outside the solar window (the `bingo' rule); the grid supplies the rest up to the sanction, optionally capped in the evening peak. During the solar window a low battery is topped up at \rupee{}6.50 for the evening (the `triangle' rule), and any unserved demand is throttled by priority so that commuters keep a share (the `MacCready' rule). Revenue, grid bill, export and state of charge are logged for every step.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{dispatch_flow.png}
+\caption{Dispatch and pricing in one 15-minute step: lookup pricing, PV first, battery above the reserve, grid up to the sanction, solar-window top-up, and priority throttling.}
+\label{fig:dispatch_flow}
+\end{figure}
+
+
+\subsection{Pricing algorithms}
+Seven price rules were compared on the same kit: a fixed \rupee{}13; a fixed two-tier price; a grid-tariff markup; a scarcity rule; a decay-weighted price; an offline bandit; and lookup pricing. Lookup pricing evaluates every menu price (\rupee{}8--15, or \rupee{}8--20 in the market case), predicts demand with \eqref{eq:1} and the believed b, and picks the price that maximises expected margin:
+
+\begin{equation}
+p^{*}_{j} = \arg\max_{p}\,(p - c_j)\,\min\bigl[Q_j + E_j\,d(p),\,S_j\bigr]
+\label{eq:2}
+\end{equation}
+where $c_{j}$ is the marginal energy cost in step j, $Q_{j}$ the queue, $E_{j}$ the expected demand and $S_{j}$ the socket capacity. The bandit learns the same table offline from simulated experience, as in Thompson-sampling revenue management \cite{ferreira}.
+
+
+\subsection{Negative-dimension decay fragility}
+For each kit, every factor m is moved to its worse end with the others at base, and the payback is recorded. The tolerance $\tau_{m}$ is the share of the factor's bad range the kit absorbs before payback crosses seven years, and $x_{m}$ = 1 + $\tau_{m}$. The factors are ranked by payback swing (order m = 1 for the largest) and weighted by a halving series normalised to unit energy:
+
+\begin{equation}
+c_m \propto \left(\tfrac{1}{2}\right)^{m-1}, \qquad \sum_m c_m^2 = 1
+\label{eq:3}
+\end{equation}
+\begin{equation}
+F = \sum_{m} \bigl(c_m\, x_m^{-m}\bigr)^{2}
+\label{eq:4}
+\end{equation}
+A factor with a high order (small effect) is raised to a large negative power, so it fades from F quickly, just as higher-order terms of a series fade. With c$_{1}^{2}$ = 0.75, c$_{2}^{2}$ = 0.19, c$_{3}^{2}$ = 0.05 and c$_{4}^{2}$ = 0.01, F is decided by the four factors that matter. The sizing objective adds a penalty for random years:
+
+\begin{equation}
+J = F + \max\bigl(0,\,P50_{\mathrm{disc}} - 7\bigr) + \max\bigl(0,\,P90_{\mathrm{simple}} - 7\bigr)
+\label{eq:5}
+\end{equation}
+where $P50_{\mathrm{disc}}$ is the median discounted payback and $P90_{\mathrm{simple}}$ the 90th-percentile simple payback over 20 random years drawn from triangular distributions on all thirteen factors. Kits that miss the target in the base year, serve fewer than 90\% of riders or fewer than 95\% of commuters receive J $\geq$ 2.
+
+
+\subsection{Sizing search}
+The design space has 19 AC socket counts (6--24), 0 or 1 DC charger, PV of 0--30 kWp, battery of 0--30 kWh and eight sanction levels from 10 to 45 kW: 292,144 kits, each costing about 30 s to score with 20 random years. Fig.~\ref{fig:sizing_flow} shows the common loop. A genetic algorithm \cite{holland} (population 20, elitist crossover and mutation), particle swarm \cite{pso} (inertia 0.6, c$_{1}$ = c$_{2}$ = 1.5, 15\% turbulence to avoid swarm collapse), simulated annealing \cite{sa} (8 chains, T $\leftarrow$ 0.85T) and random search each get 200 unique kits, with three seeds. A cache makes repeat visits free. As a classical benchmark, a MILP solved with HiGHS \cite{highs} sizes the kit on three representative days with a fixed \rupee{}13 price and known demand.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{sizing_flow.png}
+\caption{Sizing loop shared by the metaheuristics. Each candidate is simulated over random years and scored with the decay fragility objective; the best kit is then validated on 300 random years and 24 stress tests.}
+\label{fig:sizing_flow}
+\end{figure}
+
+
+\subsection{DAC-L: decay-adaptive price-response learner}
+Once the kit is fixed, the price controller still needs b. DAC-L (Fig.~\ref{fig:dacl_flow}) charges the lookup price $\pm$\rupee{}1 on alternate 15-minute steps, daily for the first three weeks and then on one day a week. At the end of week w it estimates $\hat{b}$\_w by grid search over pairs of neighbouring steps, which share demand conditions but differ in price. The belief combines the last four weekly estimates with the decay kernel used for sizing:
+
+\begin{equation}
+b_w = \frac{\sum_{m=1}^{4} c_m\, \hat{b}_{w-m+1}}{\sum_{m=1}^{4} c_m}
+\label{eq:6}
+\end{equation}
+Recent weeks dominate, so the learner follows drift, while older weeks still damp noise. DAC-L is compared with a fixed belief b = 0.08, a running-mean learner, and an oracle that is told the true b.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{dacl_flow.png}
+\caption{DAC-L. Probe days nudge the price by $\pm$\rupee{}1; each week's slope estimate enters a four-week decay kernel that feeds the lookup pricing.}
+\label{fig:dacl_flow}
+\end{figure}
+
+
+\subsection{Grid-side checks}
+Queue: at the busiest hour, walk-in sessions arrive at rate $\lambda$ with mean service time 1/$\mu$ (2 kWh at 1.2 kW for two-wheelers, 6 kWh at 3 kW for autos). An M/M/s/K queue \cite{gross} with s sockets and K = s + 4 waiting places gives the blocking probability $P_{K}$ and mean wait $W_{q}$:
+
+\begin{equation}
+P_n = \begin{cases} P_0\,\dfrac{a^{n}}{n!}, & n \le s \\[6pt] P_0\,\dfrac{a^{s}}{s!}\left(\dfrac{a}{s}\right)^{n-s}, & s < n \le K \end{cases} \qquad a = \frac{\lambda}{\mu}
+\label{eq:7}
+\end{equation}
+Transformer: the hub's 15-minute grid import (at power factor 0.98) is added to an assumed residential feeder profile with an evening peak of 1.0 p.u. on a 100 kVA ONAN transformer. Top-oil and hot-spot rises follow IEEE C57.91 \cite{c5791} ($\Delta\theta_{\mathrm{TO}}$,R = 55 \textdegree{}C, $\Delta\theta_{H}$,R = 25 \textdegree{}C, R = 4.5, n = m = 0.8, $\tau_{\mathrm{TO}}$ = 180 min) with NASA POWER Chennai ambient temperatures. Charger harmonics enter through the C57.110 harmonic loss factor $F_{\mathrm{HL}}$ \cite{c57110}. Ageing is
+
+\begin{equation}
+F_{AA} = \exp\!\left[\frac{15000}{383} - \frac{15000}{\theta_H + 273}\right]
+\label{eq:8}
+\end{equation}
+\begin{equation}
+\mathrm{LOL} = \sum_t F_{AA}\,\Delta t, \qquad \%\mathrm{LOL} = \frac{100\cdot\mathrm{LOL}}{180{,}000\ \mathrm{h}}
+\label{eq:9}
+\end{equation}
+
+\section{Results}
+
+\subsection{Dynamic pricing}
+Fig.~\ref{fig:pricing} compares the seven price rules on the same 12-socket, 15 kWp, 15 kWh kit. Lookup pricing with the pilot rules and the offline bandit both reach 6.4 years, against 7.6 years for a fixed \rupee{}13 and 10.0 years for a two-tier fixed price. The dynamic rules alone move the kit from failing the seven-year target to passing it, with no extra hardware. Lookup pricing needs no training, so it is used in all later results.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{pricing.png}
+\caption{Discounted payback of seven pricing algorithms on the same kit (median of five seeds). Darker bars are the dynamic rules that meet the 7-year target.}
+\label{fig:pricing}
+\end{figure}
+
+
+\subsection{Which uncertainties matter}
+Fig.~\ref{fig:factors} ranks the thirteen factors. Overall customer numbers swing payback from 5.2 to 9.5 years, capex by 3.2 years and price sensitivity by 2.8 years, whereas export credit, auto share and customer patience move it by less than 0.2 years. With the decay weights, the first four factors carry 99\% of the weight energy, which is why the sizing objective is dominated by demand risk and cost risk, not by solar or tariff details. In the measured-input world the order changes only slightly (customers, capex, public riders, charger power, tariff).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{factors.png}
+\caption{Payback range when each factor is moved across its plausible range (others at base). Factors are ranked by swing; numbers above the first five bars are the decay weights $c_{m}$.}
+\label{fig:factors}
+\end{figure}
+
+
+\subsection{Sizing race}
+Fig.~\ref{fig:convergence} shows the best objective found against the number of kits evaluated. The genetic algorithm and particle swarm fall below the exhaustive coarse-grid optimum (J = 0.258 over 680 kits) within about 20 evaluations and end near J = 0.153. The MILP kit scores J = 0.948: optimal for its three known days but fragile across random years. Table~\ref{tab:sizing} and Fig.~\ref{fig:methods} show why. The MILP buys 17 sockets, 30 kWp and a 30 kW sanction for \rupee{}17.3 L, earns well in its design days and passes the most stress tests (21 of 24), but its median payback over 300 random years is 7.3 years and only 38\% of years meet the target. The GA kit (10 sockets, 4 kWp, no battery, 12.5 kW) costs \rupee{}5.6 L and meets the target in 86\% of years with a median of 4.9 years. A lean kit is robust because the dominant risk is fewer customers, and a small kit has less money to recover when they do not come.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{convergence.png}
+\caption{Best sizing objective J (log scale) against kits evaluated, mean of three seeds. Horizontal lines: exhaustive coarse-grid optimum and the deterministic MILP kit.}
+\label{fig:convergence}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Best Kit of Each Sizing Method (300 Random Years; Kit = Sockets/kWp/kWh, Sanction kW)}
+\label{tab:sizing}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{Kit} & \textbf{Capex} & \textbf{J} & \textbf{P50 (y)} & \textbf{$\leq$7 y} & \textbf{Stress} \\
+\midrule
+GA & 10/4/0, 12.5 & \rupee{}5.6 L & 0.153 & 4.9 & 86\% & 18/24 \\
+PSO & 10/0/0, 12.5 & \rupee{}4.0 L & 0.151 & 4.7 & 79\% & 18/24 \\
+Random & 10/4/0, 15 & \rupee{}5.6 L & 0.155 & 4.9 & 84\% & 18/24 \\
+SA & 11/10/0, 10 & \rupee{}8.2 L & 0.164 & 5.2 & 89\% & 18/24 \\
+Coarse grid & 10/10/10, 15 & \rupee{}10.8 L & 0.258 & 6.9 & 53\% & 18/24 \\
+MILP & 17/30/0, 30 & \rupee{}17.3 L & 0.948 & 7.3 & 38\% & 21/24 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{methods.png}
+\caption{Distribution of discounted payback over 300 random years for the best kit of each method (box: quartiles; whiskers: 10th--90th percentile). Labels: kit and share of years meeting the target.}
+\label{fig:methods}
+\end{figure}
+
+
+\subsection{Measured inputs}
+Fig.~\ref{fig:worlds} repeats the decay-formula selection in three input worlds. With measured sun and the measured price response, the selected kit (12/10/10, 15 kW) has a median payback of 5.2 years and meets the target in 90\% of years, against 6.9 years and 53\% with the assumed inputs. Riders who are less price-sensitive than assumed let the controller hold prices up. If prices up to \rupee{}20, still below the Tamil Nadu AC median, are allowed, the median falls to 3.4 years and every random year meets the target. The assumed inputs were therefore pessimistic, and the conclusions drawn from them are on the safe side.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{worlds.png}
+\caption{Payback over 300 random years for the decay-formula kit in three input worlds: assumed inputs, measured sun and price response, and measured inputs with prices up to \rupee{}20.}
+\label{fig:worlds}
+\end{figure}
+
+
+\subsection{Battery and resilience}
+Each 5 kWh of battery adds about 0.7 years of payback (Fig.~\ref{fig:battery_payback}): 3.9 years with none, 5.2 with 10 kWh, and beyond seven years from about 22 kWh. What the battery buys is service during outages (Fig.~\ref{fig:battery_served}). With a daily 2 h outage, the share of riders served rises from 86.8\% to 88.4\% with 10 kWh. With 6 h outages it rises from 77.2\% to 84.5\% with 25 kWh. The battery is therefore an insurance decision, worth buying only where the feeder is unreliable or the evening tariff gap widens.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{battery_payback.png}
+\caption{Discounted payback against battery size (10 sockets, 10 kWp, 15 kW). The 50 kWh point does not pay back within 15 years and is drawn at the top of the axis.}
+\label{fig:battery_payback}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{battery_served.png}
+\caption{Share of riders served against battery size for daily grid outages of 0--6 hours.}
+\label{fig:battery_served}
+\end{figure}
+
+
+\subsection{Ablation}
+Table~\ref{tab:ablation} adds one element at a time over the same 100 random years. Dynamic pricing on the MILP kit raises the share of years meeting the target from 26\% to 44\% (C1$\rightarrow$C2). Sizing for robustness on the coarse grid lifts it to 60\% at \rupee{}10.8 L (C3), and the GA's fine-grid search to 89\% at \rupee{}5.6 L (C4). Adding a 10 kWh battery back to the GA kit drops it to 53\% (C5), consistent with Fig.~\ref{fig:battery_payback}. Each layer of the method contributes, and the largest single step is the sizing.
+
+\begin{table}[!t]
+\centering
+\caption{Ablation: Contribution of Each Layer (100 Random Years)}
+\label{tab:ablation}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Case} & \textbf{Kit, pricing} & \textbf{Capex} & \textbf{P50 (y)} & \textbf{P90 (y)} & \textbf{$\leq$7 y} \\
+\midrule
+C1 & 17/30/0, 30 kW, fixed \rupee{}13 & \rupee{}17.3 L & 8.0 & 10.8 & 26\% \\
+C2 & 17/30/0, 30 kW, lookup & \rupee{}17.3 L & 7.2 & 9.5 & 44\% \\
+C3 & 10/10/10, 15 kW, lookup & \rupee{}10.8 L & 6.5 & 9.6 & 60\% \\
+C4 & 10/4/0, 12.5 kW, lookup & \rupee{}5.6 L & 4.7 & 7.4 & 89\% \\
+C5 & 10/4/10, 12.5 kW, lookup & \rupee{}8.4 L & 6.9 & 13.2 & 53\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Queue check}
+At the busiest hour the walk-in arrival rate is 5.8 sessions/h with a mean session of 101 min. With ten sockets, 11\% of walk-ins find the queue full and the rest wait 13 min on average (Fig.~\ref{fig:queue_block}, Fig.~\ref{fig:queue_wait}); twelve sockets cut this to 4\% and 5 min. With 30\% more customers, twelve sockets still turn away 14\%. This agrees with the simulator: the ten-socket kit serves about 90\% of demand in a base year, and the stress tests that fail (`Busier', `Wild swings') fail on service, not on money. The queue result therefore motivates staged expansion: start with ten sockets and add more when occupancy exceeds about 35\%.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{queue_block.png}
+\caption{Share of walk-in riders turned away at the busiest hour against socket count (M/M/s/K, K = s + 4).}
+\label{fig:queue_block}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{queue_wait.png}
+\caption{Mean wait in the queue at the busiest hour against socket count.}
+\label{fig:queue_wait}
+\end{figure}
+
+
+\subsection{Transformer ageing}
+Fig.~\ref{fig:hotspot} shows the hot-spot temperature on a mean May day. Homes alone peak at about 88 \textdegree{}C after 21:00. A fixed-price hub with no battery adds its own evening draw to the household peak and lifts the hot-spot by about 9 \textdegree{}C, so annual insulation ageing rises from 59 to 128 equivalent hours. Lookup pricing with 10 kWh moves charging out of the peak and cuts this to 108 hours; capping grid import at 8 kW in the evening peak cuts it to 97 hours, removing 45\% of the hub's added ageing for \rupee{}6k a year of lost margin. Fig.~\ref{fig:ageing} shows that the effect grows steeply with how loaded the transformer already is. At 1.2 p.u. the fixed-price hub ages it 497 h/yr, against 359 with pricing, battery and cap. Low-cost chargers with about 30\% current distortion raise $F_{\mathrm{HL}}$ from 1.10 to 2.27, but the hub is a small share of the transformer load, so ageing barely changes; the harmonic limit that binds is IEEE 519 \cite{ieee519} at the point of common coupling. These results rest on an assumed residential profile and should be read as illustrative.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{hotspot.png}
+\caption{Transformer hot-spot temperature on a mean May day (Chennai ambient) for homes alone and three hub designs.}
+\label{fig:hotspot}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{ageing.png}
+\caption{Annual insulation ageing against how loaded the transformer already is (homes' evening peak in p.u. of 100 kVA), log scale.}
+\label{fig:ageing}
+\end{figure}
+
+
+\subsection{Online price learning}
+Fig.~\ref{fig:dacl_cash} and Table~\ref{tab:dacl} report year-one cash with prices up to \rupee{}20. When riders are less price-sensitive than assumed (b = 0.018 or 0.035), a controller stuck at b = 0.08 under-prices and loses \rupee{}34k--\rupee{}47k a year. DAC-L recovers 80--100\% of that gap, and the running mean does as well when nothing changes. The difference appears under drift (Fig.~\ref{fig:dacl_drift}): when the true b jumps from 0.035 to 0.08 at week 26, DAC-L re-learns within about three weeks, while the running mean is still averaging old weeks at year end. DAC-L earns \rupee{}350k against \rupee{}353k for the oracle and \rupee{}330k for the running mean. With the price menu capped at \rupee{}15, learning gains nothing and the probes cost about \rupee{}3k a year. The learner is worth running only when the menu leaves room to act on what it learns.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{dacl_cash.png}
+\caption{Year-one cash for four price controllers against the true price sensitivity (prices up to \rupee{}20).}
+\label{fig:dacl_cash}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Year-One Cash with Prices up to \rupee{}20}
+\label{tab:dacl}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{True b} & \textbf{Fixed 0.08} & \textbf{Told truth} & \textbf{DAC-L} & \textbf{Run. mean} & \textbf{Gap closed} \\
+\midrule
+0.018 & \rupee{}443k & \rupee{}490k & \rupee{}480k & \rupee{}487k & 80\% \\
+0.035 & \rupee{}398k & \rupee{}432k & \rupee{}430k & \rupee{}430k & 94\% \\
+0.055 & \rupee{}342k & \rupee{}351k & \rupee{}351k & \rupee{}351k & 100\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{dacl_drift.png}
+\caption{Believed price sensitivity week by week when the true value jumps from 0.035 to 0.08 at week 26. Legend: year-one cash.}
+\label{fig:dacl_drift}
+\end{figure}
+
+
+\section{Discussion}
+Practical design. For a typical Tamil Nadu campus or market site, the results point to ten AC sockets, a small PV array, no battery unless the feeder has daily outages, a 12.5--15 kW sanction rather than 45 kW (the larger sanction costs \rupee{}16,500 a year in fixed charges for no extra service), and lookup pricing with DAC-L once prices may exceed \rupee{}15. Demand charges strengthen this conclusion: under the HT-V category the fixed charge is \rupee{}304/kVA per month, so a 15 kVA peak would cost about \rupee{}54,700 a year against \rupee{}9,900 under LT. An evening import cap then saves money as well as transformer life.
+
+Staged investment. The dominant uncertainty is demand, and the queue results show where the service limit lies. Building ten sockets first and adding a second stage when occupancy exceeds 35\% is a real option in the sense of \cite{dim23}: it delays the irreversible part of the investment until demand is observed. In our earlier staged design, the first stage costs \rupee{}10.2 lakh and passes 19 of 24 stress tests.
+
+Comparison with an annual closed-form model. An earlier spreadsheet-style study of a larger hub (8 AC sockets, 1 DC charger, 20 kWp, 25 kWh, 45 kW) reported a 6.67-year discounted payback at 8\% with lookup pricing and a 25 kWh battery optimum. Running that kit through our simulator at the same 8\% rate gives 8.95 years (11.9 years at a fixed \rupee{}13). The gap has four sources: (i) the annual model sells all demanded energy, about 67,300 kWh a year, unless a daily energy cap binds, whereas socket and queue limits with price response cut sales to 38,900 kWh; (ii) the gains of each pricing rule are set by hand rather than produced by the dispatch; (iii) any battery earns a flat reliability bonus of about \rupee{}15k a year and is never replaced; and (iv) the discount rate and running costs are lower. Extending that model's own battery sweep shows payback rising with every kilowatt-hour (4.7 years with no battery, 6.7 at 25 kWh, 7.3 at 30 kWh), so 25 kWh is the largest battery that stays under seven years rather than an optimum. Both models therefore agree on the direction found in Fig.~\ref{fig:battery_payback}: storage buys resilience, not payback. The comparison also shows why time-step simulation matters for small hubs, where socket occupancy, not energy, limits sales.
+
+Limitations. Demand shape and price response are measured in Shenzhen, not Tamil Nadu; the residential transformer profile is assumed; capex values are desk quotes; the 25\% state subsidy is not counted; and the queue is a single-hour Markov approximation. Session-level data from a Tamil Nadu operator would remove the largest of these gaps.
+
+
+\section{Conclusion and Future Work}
+Separating what is fixed once from what can change every 15 minutes gives a hub that pays back within seven years in most plausible futures. A decay-weighted fragility score steers the search towards lean kits that survive demand risk; metaheuristics find them in about 200 evaluations where a deterministic MILP picks a fragile, oversized kit; dynamic pricing turns a failing kit into a passing one; and DAC-L keeps the pricing correct when the price response is unknown or drifts. Grid-side checks show that the same price and battery levers relieve a shared distribution transformer.
+
+Future work will (i) replace the transformer profile with feeder measurements and embed LinDistFlow voltage limits, (ii) extend sizing to distributionally robust and decision-dependent formulations \cite{li24}, (iii) couple several hubs through a bilevel model with rider route choice \cite{zeng24}, \cite{wang24}, (iv) add ISO 15118 \cite{iso15118} plug-and-charge sessions for vehicle-side flexibility, and (v) validate DAC-L with a live price experiment at a Tamil Nadu hub.
+
+
+\begin{thebibliography}{99}
+\bibitem{li24} Y. Li, F. Qiu, Y. Chen, and Y. Hou, "Adaptive distributionally robust planning for renewable-powered fast charging stations under decision-dependent EV diffusion uncertainty," IEEE Trans. Smart Grid, vol. 15, no. 6, pp. 5853--5870, Nov. 2024, doi: 10.1109/TSG.2024.3410910.
+\bibitem{zeng24} H. Zeng, Y. Sheng, H. Sun, Y. Zhou, Y. Xue, and Q. Guo, "A conic relaxation approach for solving Stackelberg pricing game of electric vehicle charging station considering traffic equilibrium," IEEE Trans. Smart Grid, vol. 15, no. 3, pp. 3080--3097, May 2024, doi: 10.1109/TSG.2023.3329651.
+\bibitem{wang24} W. Wang, Y. Liu, W. Wei, and L. Wu, "A bilevel EV charging station and DC fast charger planning model for highway network considering dynamic traffic demand and user equilibrium," IEEE Trans. Smart Grid, vol. 15, no. 1, pp. 714--728, Jan. 2024, doi: 10.1109/TSG.2023.3275013.
+\bibitem{dim23} E. Dimanchev, S.-E. Fleten, D. MacKenzie, and M. Korpås, "Accelerating electric vehicle charging investments: A real options approach to policy design," Energy Policy, vol. 181, Art. 113703, 2023.
+\bibitem{iec61851} Electric Vehicle Conductive Charging System -- Part 1: General Requirements, IEC 61851-1:2017.
+\bibitem{ocpp} Open Charge Alliance, Open Charge Point Protocol (OCPP) 2.0.1, 2020.
+\bibitem{ieee1547} IEEE Standard for Interconnection and Interoperability of Distributed Energy Resources with Associated Electric Power Systems Interfaces, IEEE Std 1547-2018.
+\bibitem{tnerc} Tamil Nadu Electricity Regulatory Commission, Tariff Order No. 6 of 2025 (retail supply tariff, LT-VII and HT-V EV charging categories), Chennai, 2025.
+\bibitem{stevcdp} Intelligent Systems Lab, Sun Yat-sen University, ST-EVCDP: Spatio-temporal EV charging demand and price dataset, Shenzhen. [Online]. Available: \url{https://github.com/IntelligentSystemsLab/ST-EVCDP}
+\bibitem{nasa} NASA Langley Research Center, POWER Project, Data Access Viewer and API (daily and climatology irradiance and temperature). [Online]. Available: \url{https://power.larc.nasa.gov}
+\bibitem{ferreira} K. J. Ferreira, D. Simchi-Levi, and H. Wang, "Online network revenue management using Thompson sampling," Operations Research, vol. 66, no. 6, pp. 1586--1602, 2018.
+\bibitem{holland} J. H. Holland, Adaptation in Natural and Artificial Systems. Ann Arbor, MI, USA: Univ. Michigan Press, 1975.
+\bibitem{pso} J. Kennedy and R. Eberhart, "Particle swarm optimization," in Proc. IEEE ICNN, Perth, Australia, 1995, pp. 1942--1948.
+\bibitem{sa} S. Kirkpatrick, C. D. Gelatt, and M. P. Vecchi, "Optimization by simulated annealing," Science, vol. 220, no. 4598, pp. 671--680, 1983.
+\bibitem{highs} Q. Huangfu and J. A. J. Hall, "Parallelizing the dual revised simplex method," Math. Program. Comput., vol. 10, pp. 119--142, 2018.
+\bibitem{gross} D. Gross, J. F. Shortle, J. M. Thompson, and C. M. Harris, Fundamentals of Queueing Theory, 4th ed. Hoboken, NJ, USA: Wiley, 2008.
+\bibitem{c5791} IEEE Guide for Loading Mineral-Oil-Immersed Transformers and Step-Voltage Regulators, IEEE Std C57.91-2011.
+\bibitem{c57110} IEEE Recommended Practice for Establishing Liquid-Immersed and Dry-Type Power and Distribution Transformer Capability When Supplying Nonsinusoidal Load Currents, IEEE Std C57.110-2018.
+\bibitem{ieee519} IEEE Standard for Harmonic Control in Electric Power Systems, IEEE Std 519-2022.
+\bibitem{iso15118} Road Vehicles -- Vehicle to Grid Communication Interface, ISO 15118-20:2022.
+\end{thebibliography}
+
+\end{document}

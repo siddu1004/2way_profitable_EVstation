@@ -1,0 +1,82 @@
+{
+ "C1 Deterministic MILP kit, fixed ₹13": {
+  "kit": [
+   17,
+   0,
+   30,
+   0
+  ],
+  "kw": 30.0,
+  "algo": "static",
+  "capex": 1726000,
+  "base_disc": 6.11,
+  "p50": 7.96,
+  "p90": 10.751,
+  "p_le7": 0.26,
+  "served_p10": 0.941
+ },
+ "C2 MILP kit + lookup pricing": {
+  "kit": [
+   17,
+   0,
+   30,
+   0
+  ],
+  "kw": 30.0,
+  "algo": "lookup",
+  "capex": 1726000,
+  "base_disc": 5.61,
+  "p50": 7.220000000000001,
+  "p90": 9.516000000000002,
+  "p_le7": 0.44,
+  "served_p10": 0.9589
+ },
+ "C3 Coarse-grid decay kit + lookup": {
+  "kit": [
+   10,
+   0,
+   10,
+   10
+  ],
+  "kw": 15.0,
+  "algo": "lookup",
+  "capex": 1080000,
+  "base_disc": 5.25,
+  "p50": 6.494999999999999,
+  "p90": 9.579000000000004,
+  "p_le7": 0.6,
+  "served_p10": 0.8507
+ },
+ "C4 GA fine-grid kit + lookup": {
+  "kit": [
+   10,
+   0,
+   4,
+   0
+  ],
+  "kw": 12.5,
+  "algo": "lookup",
+  "capex": 560000,
+  "base_disc": 3.4,
+  "p50": 4.65,
+  "p90": 7.444000000000001,
+  "p_le7": 0.89,
+  "served_p10": 0.8301999999999999
+ },
+ "C5 GA kit + 10 kWh battery + lookup": {
+  "kit": [
+   10,
+   0,
+   4,
+   10
+  ],
+  "kw": 12.5,
+  "algo": "lookup",
+  "capex": 840000,
+  "base_disc": 5.22,
+  "p50": 6.885,
+  "p90": 13.242000000000003,
+  "p_le7": 0.53,
+  "served_p10": 0.8398
+ }
+}
