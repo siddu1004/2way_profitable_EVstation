@@ -29,7 +29,38 @@ plt.rcParams.update({"font.family": "DejaVu Serif", "font.size": 8, "axes.titles
                      "legend.frameon": False})
 
 
+DATA, EXTRA = {}, {}        # numbers behind every figure -> figs/figure_data.json (used by make_calcs.py)
+
+
+def _num(v):
+    return [round(float(x), 6) for x in np.asarray(v, float).ravel()]
+
+
+def capture(fig, name):
+    """Record exactly what is drawn: axis labels, every labelled line and bar series, tick labels."""
+    out = []
+    for ax in fig.axes:
+        a = dict(xlabel=ax.get_xlabel(), ylabel=ax.get_ylabel(),
+                 xticklabels=[t.get_text().replace("\n", " ") for t in ax.get_xticklabels()],
+                 xticks=_num(ax.get_xticks()), lines=[], bars=[], refs=[])
+        for ln in ax.get_lines():
+            x, y = np.asarray(ln.get_xdata(), float), np.asarray(ln.get_ydata(), float)
+            if ln.get_transform() != ax.transData:          # axhline / axvline
+                v = y[0] if np.allclose(y, y[0]) else x[0]
+                a["refs"].append(dict(label=ln.get_label(), axis="y" if np.allclose(y, y[0]) else "x", value=float(v)))
+                continue
+            a["lines"].append(dict(label=ln.get_label(), x=_num(x), y=_num(y)))
+        for c in ax.containers:
+            if hasattr(c, "patches"):
+                xs = [r.get_x() + r.get_width() / 2 for r in c.patches]
+                a["bars"].append(dict(label=c.get_label(), x=_num(xs), height=_num([r.get_height() for r in c.patches]),
+                                      bottom=_num([r.get_y() for r in c.patches])))
+        out.append(a)
+    DATA[name.replace(".png", "")] = dict(axes=out, **EXTRA.pop(name, {}))
+
+
 def save(fig, name):
+    capture(fig, name)
     fig.savefig(OUT / name, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
@@ -133,6 +164,7 @@ ax.set_xlabel("Pricing algorithm (same kit: 12 sockets, 15 kWp, 15 kWh)")
 ax.set_ylabel("Discounted payback (years)")
 ax.set_ylim(0, 11.5)
 seven(ax, x=-0.45)
+EXTRA["pricing.png"] = dict(per_seed={lab[k].replace("\n", " "): _num(vals[k]) for k in order})
 save(fig, "pricing.png")
 
 # Fig 5: factor ranking --------------------------------------------------------------------
@@ -155,6 +187,8 @@ ax.set_xticks(range(len(names)), [f"{short[n].replace(chr(10), ' ')} ({i + 1})" 
 ax.set_xlabel("Factor (order m), ranked by payback swing; label above bar: weight cₘ")
 ax.set_ylabel("Discounted payback (years)")
 ax.set_ylim(4.5, 10.4)
+EXTRA["factors.png"] = dict(table=[dict(factor=n, order=i + 1, weight=fj["orders"][n]["weight"],
+                                       low=fj["swings"][n]["low"], high=fj["swings"][n]["high"]) for i, n in enumerate(names)])
 save(fig, "factors.png")
 
 # Fig 6: three worlds ----------------------------------------------------------------------
@@ -178,6 +212,8 @@ ax.set_ylabel("Discounted payback (years)")
 ax.set_ylim(0, 11.5)
 ax.set_xlim(-0.5, 2.85)
 seven(ax, x=1.42)
+EXTRA["worlds.png"] = dict(box={n.replace("\n", " "): dict(kit=f["rivals"]["Decay formula (lowest fragility)"]["kit"],
+                                                          values=_num(v)) for (n, f), v in zip(worlds, data)})
 save(fig, "worlds.png")
 
 # battery -----------------------------------------------------------------------------------
@@ -235,6 +271,8 @@ ax.set_xlabel("Sizing method (label: kit sockets/kWp/kWh; share of years ≤ 7 y
 ax.set_ylabel("Discounted payback (years)")
 ax.set_ylim(1, 11)
 seven(ax, x=-0.45)
+EXTRA["methods.png"] = dict(box={nm[k].replace("\n", " "): dict(kit=fin[k]["kit"], values=_num(np.clip(fin[k]["disc_all"], 0, 20)))
+                                 for k in keys})
 save(fig, "methods.png")
 
 
@@ -310,4 +348,5 @@ ax.set_ylabel("Believed sensitivity (per ₹)")
 ax.set_ylim(0, 0.115)
 ax.legend(loc="upper left", fontsize=6.2)
 save(fig, "dacl_drift.png")
+(OUT / "figure_data.json").write_text(json.dumps(DATA, ensure_ascii=False))
 print("figures:", sorted(p.name for p in OUT.glob("*.png")))
