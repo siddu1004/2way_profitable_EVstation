@@ -425,6 +425,18 @@ p("Staged investment. The dominant uncertainty is demand, and the queue results 
   "Building ten sockets first and adding a second stage when occupancy exceeds 35% is a real option in the sense of "
   "{ref:dim23}: it delays the irreversible part of the investment until demand is observed. In our earlier staged "
   "design, the first stage costs ₹10.2 lakh and passes 19 of 24 stress tests.")
+p("Comparison with an annual closed-form model. An earlier spreadsheet-style study of a larger hub (8 AC sockets, "
+  "1 DC charger, 20 kWp, 25 kWh, 45 kW) reported a 6.67-year discounted payback at 8% with lookup pricing and a "
+  "25 kWh battery optimum. Running that kit through our simulator at the same 8% rate gives 8.95 years (11.9 years "
+  "at a fixed ₹13). The gap has four sources: (i) the annual model sells all demanded energy, about 67,300 kWh a "
+  "year, unless a daily energy cap binds, whereas socket and queue limits with price response cut sales to 38,900 "
+  "kWh; (ii) the gains of each pricing rule are set by hand rather than produced by the dispatch; (iii) any battery "
+  "earns a flat reliability bonus of about ₹15k a year and is never replaced; and (iv) the discount rate and running "
+  "costs are lower. Extending that model's own battery sweep shows payback rising with every kilowatt-hour (4.7 "
+  "years with no battery, 6.7 at 25 kWh, 7.3 at 30 kWh), so 25 kWh is the largest battery that stays under seven "
+  "years rather than an optimum. Both models therefore agree on the direction found in {fig:battery_payback}: storage "
+  "buys resilience, not payback. The comparison also shows why time-step simulation matters for small hubs, where "
+  "socket occupancy, not energy, limits sales.")
 p("Limitations. Demand shape and price response are measured in Shenzhen, not Tamil Nadu; the residential "
   "transformer profile is assumed; capex values are desk quotes; the 25% state subsidy is not counted; and the queue "
   "is a single-hour Markov approximation. Session-level data from a Tamil Nadu operator would remove the largest of "
