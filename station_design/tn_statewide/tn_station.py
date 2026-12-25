@@ -224,7 +224,8 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
     pv = w["pv1"] * kwp * cfg.get("pv_derate", 1.0)
     base = w["base"]
     expected = cfg.get("expected") or {c: base[c].mean(0) for c in ("flex", "pub")}
-    log = {k: np.zeros((DAYS, STEPS)) for k in ("arr_flex", "arr_pub", "p_flex", "p_pub")} if cfg.get("log") else None
+    log = {k: np.zeros((DAYS, STEPS)) for k in ("arr_flex", "arr_pub", "p_flex", "p_pub", "grid_kw", "export_kw")} \
+        if cfg.get("log") else None
 
     soc = np.full(DAYS, floor + 0.3 * (kwh - floor))
     q = {c: np.zeros(DAYS) for c in ("reg", "flex", "pub2", "pub3")}
@@ -314,12 +315,14 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
         pv_used = np.minimum(pv_j, load)
         need = load - pv_used
         tod_aware = "triangle" in rules or "bingo" in rules
-        may_dis = (SLOT[j] != 0) | (~ok) | (not tod_aware) | (need > grid_kw * DT)
+        # optional peak-slot import cap (transformer relief): battery and throttle cover the rest
+        gk = cfg.get("grid_kw_peak", grid_kw) if SLOT[j] == 2 else grid_kw
+        may_dis = (SLOT[j] != 0) | (~ok) | (not tod_aware) | (need > gk * DT)
         dis_floor = np.where(ok, floor, 0.0)    # bingo reserve is kept for outages
         dis = np.where(may_dis, np.minimum(need, np.minimum(p_bess * DT, np.maximum(soc - dis_floor, 0) * ETA)), 0)
         soc = soc - dis / ETA
         need = need - dis
-        grid = np.where(ok, np.minimum(need, grid_kw * DT), 0)
+        grid = np.where(ok, np.minimum(need, gk * DT), 0)
         unmet = need - grid
         # throttle: flexible users cut first, commuters last
         cut = unmet.copy()
@@ -368,6 +371,8 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
         if abs(T[j] - 17.5) < 1e-9:
             tot["lost"] += q["reg"].sum()
             q["reg"][:] = 0
+        if log is not None:
+            log["grid_kw"][:, j], log["export_kw"][:, j] = (grid + topup) / DT, exported / DT
         tot["rev"] += rev.sum()
         tot["grid_cost"] += cost.sum()
         tot["export"] += exported.sum() * export
