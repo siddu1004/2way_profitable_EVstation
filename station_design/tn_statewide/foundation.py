@@ -23,6 +23,7 @@ import tn_station as tn
 
 TARGET = 7.0
 BASE = dict(algo="lookup")                      # dynamic lookup pricing + bingo/MacCready/triangle
+MODE = __import__("os").environ.get("FOUNDATION_MODE", "assumed")   # assumed | calibrated | market
 
 # name: (key, low, base, high, where)   where = "cfg" or "world"
 FACTORS = {
@@ -41,6 +42,15 @@ FACTORS = {
     "Export credit (₹/kWh)": ("export", 2.0, 3.3, 3.5, "cfg"),
 }
 WHERE = {f[0]: f[4] for f in FACTORS.values()}
+if MODE in ("calibrated", "market"):
+    # Real-data inputs (real_data.py): NASA POWER solar for 4 TN cities, Shenzhen price response
+    # (elasticity -0.40, CI -0.64 to -0.21 -> 0.035 per ₹, range 0.018-0.055) and day-to-day spread 0.20.
+    _cal = __import__("json").loads((__import__("pathlib").Path(__file__).parent / "data" / "calibration.json").read_text())
+    BASE["world"] = dict(month_yield=_cal["solar"]["state_month_yield"], sigma=0.20)
+    FACTORS["Price sensitivity (%/₹)"] = ("slope", 0.018, 0.035, 0.055, "cfg")
+    BASE["slope"] = 0.035
+    if MODE == "market":                        # allow prices up to what TN AC chargers charge (median ₹19.5)
+        BASE["price_max"] = 20
 REF_KIT, REF_KW = (12, 0, 15, 15), 20.0
 CANDIDATES = [(ac, dc, pv, b, kw) for ac, dc, pv, b, kw in
               product([8, 10, 12, 16, 20], [0, 1], [5, 10, 15, 20, 25], [10, 15, 20, 25], [15, 20, 30, 45])
@@ -49,7 +59,7 @@ MC_SCREEN, MC_FINAL = 40, 300
 
 
 def cfg_for(kw, settings):
-    cfg = {**BASE, "grid_kw": kw, "world": {}}
+    cfg = {**BASE, "grid_kw": kw, "world": dict(BASE.get("world", {}))}
     for key, val in settings.items():
         (cfg["world"] if WHERE[key] == "world" else cfg)[key] = val
     return cfg
@@ -216,7 +226,7 @@ def main():
                team_final=finals[-1], stress=stress, resilience=res,
                mixes={k: {kk: v[kk] for kk in ("disc", "simple", "served", "kwh_sold", "price")}
                       for k, v in mixes.items()})
-    (tn.OUT / "foundation.json").write_text(json.dumps(tn.clean(out), indent=1))
+    (tn.OUT / ("foundation.json" if MODE == "assumed" else f"foundation_{MODE}.json")).write_text(json.dumps(tn.clean(out), indent=1))
     w = out["winner"]
     print("WINNER", w["kit"], "kW", w["kw"], "base disc", w["base"], "simple", w["simple"], "capex", w["capex"],
           "fragility", round(w["fragility"], 3))

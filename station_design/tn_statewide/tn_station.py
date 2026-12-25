@@ -73,15 +73,17 @@ PROFILE = {
 
 
 def world(seed=1, sun=1.0, demand=1.0, sigma=0.25, zero_days=0.0, flex_days=340,
-          gloomy=0.0, outage_h=0.0, outage_start=None, dead_days=0, pub=1.0, flex=1.0):
+          gloomy=0.0, outage_h=0.0, outage_start=None, dead_days=0, pub=1.0, flex=1.0, month_yield=None,
+          intraday_sigma=0.0, intraday_phi=0.0):
     """Weather, demand and grid availability for one year: arrays of (DAYS, STEPS)."""
     rng = np.random.default_rng(seed)
+    my = MONTH_YIELD if month_yield is None else np.asarray(month_yield, float)   # kWh/kWp/day by month
     k = np.clip(rng.normal(1, MONTH_SIGMA[MONTH_OF_DAY]), 0.15, 1.25)
     if gloomy:                                  # extra overcast days
         k = np.where(rng.random(DAYS) < gloomy, k * 0.3, k)
     noise = np.clip(1 + rng.normal(0, 1, (DAYS, STEPS)) * MONTH_SIGMA[MONTH_OF_DAY, None] * 0.5, 0, 1.6)
     noise /= noise.mean(1, keepdims=True)
-    pv1 = (MONTH_YIELD[MONTH_OF_DAY] * k * sun)[:, None] * SHAPE[None] * noise * DT  # kWh per kWp per step
+    pv1 = (my[MONTH_OF_DAY] * k * sun)[:, None] * SHAPE[None] * noise * DT  # kWh per kWp per step
     forecast_err = np.clip(rng.normal(1, 0.2, DAYS), 0.4, 1.6)
 
     weekday = np.arange(DAYS) % 7 < 5
@@ -97,6 +99,15 @@ def world(seed=1, sun=1.0, demand=1.0, sigma=0.25, zero_days=0.0, flex_days=340,
     base = {"reg": DAILY["reg"] * (reg_on * level)[:, None] * PROFILE["reg"],
             "flex": DAILY["flex"] * flex * (flex_on * level)[:, None] * PROFILE["flex"],
             "pub": DAILY["pub"] * pub * level[:, None] * PROFILE["pub"]}
+    if intraday_sigma:
+        # Within-day demand noise, AR(1) in logs (Shenzhen: sigma 0.30, phi 0.94 at 15 min)
+        e = np.zeros((DAYS, STEPS))
+        e[:, 0] = rng.normal(0, intraday_sigma, DAYS)
+        innov = intraday_sigma * np.sqrt(1 - intraday_phi ** 2)
+        for j in range(1, STEPS):
+            e[:, j] = intraday_phi * e[:, j - 1] + rng.normal(0, innov, DAYS)
+        mult = np.exp(e - intraday_sigma ** 2 / 2)
+        base["flex"], base["pub"] = base["flex"] * mult, base["pub"] * mult
     grid_ok = np.ones((DAYS, STEPS), bool)
     if outage_h:
         n = int(outage_h / DT)
@@ -104,7 +115,14 @@ def world(seed=1, sun=1.0, demand=1.0, sigma=0.25, zero_days=0.0, flex_days=340,
                  else rng.integers(0, STEPS - n, DAYS))
         for d in range(DAYS):
             grid_ok[d, start[d]:start[d] + n] = False
-    return dict(pv1=pv1, fc=forecast_err, base=base, grid_ok=grid_ok)
+    return dict(pv1=pv1, fc=forecast_err, base=base, grid_ok=grid_ok, my=my, months=MONTH_OF_DAY)
+
+
+def slice_world(w, a, b):
+    """Days a..b-1 of a world, for running the year in blocks (online learning)."""
+    out = {k: (v[a:b] if isinstance(v, np.ndarray) and k != "my" else v) for k, v in w.items() if k != "base"}
+    out["base"] = {c: v[a:b] for c, v in w["base"].items()}
+    return out
 
 
 # ---------- Siddu's dimension (negative-order) decomposition ----------
@@ -142,7 +160,8 @@ def train_bandit(design, cfg, seed=99, epochs=6, eps=0.25):
 
 
 def set_prices(algo, j, cls, ci, ctx, bandit, table):
-    """Price (₹/kWh) for class cls at step j, shape (DAYS,)."""
+    """Price (₹/kWh) for class cls at step j, shape (days,)."""
+    DAYS = ctx["surplus"].shape[0]
     if algo == "static":
         return np.full(DAYS, 13.0)
     if algo == "static_tiered":
@@ -163,13 +182,14 @@ def set_prices(algo, j, cls, ci, ctx, bandit, table):
         greedy = PRICES[q[ci][s].argmax(1)]
         explore = PRICES[rng.integers(len(PRICES), size=DAYS)]
         return np.where(rng.random(DAYS) < eps, explore, greedy).astype(float)
-    if algo == "lookup":
+    if algo in ("lookup", "adaptive", "ewma", "dac", "oracle"):
         # Expected-margin lookup over (TNERC slot, solar surplus, battery, queue).
-        # Uses the average demand profile, not the day's realised demand.
-        exp_d = ctx["expected"][cls][j]
+        # lookup: average demand profile. adaptive / ewma / dac: profile x today's demand level as learned
+        # so far (cumulative, EWMA, or the decay kernel). oracle: knows this step's true demand (upper bound).
+        exp_d = ctx["actual"][cls] if algo == "oracle" else ctx["expected"][cls][j] * ctx.get("level", 1.0)
         best, best_val = np.full(DAYS, 13.0), np.full(DAYS, -1e18)
         mc = np.where(ctx["surplus"] > 0, EXPORT, np.where(ctx["soc_free"] > 0.5, 7.0, TARIFF[j] * TAX))
-        for p in PRICES:
+        for p in ctx.get("menu", PRICES):
             e = np.minimum(ctx["queue"] + exp_d * demand_factor(p, cls, ctx["slope"]), ctx["cap_share"])
             val = (p * (1 - FEES) - mc) * e
             better = val > best_val
@@ -181,7 +201,10 @@ def set_prices(algo, j, cls, ci, ctx, bandit, table):
 # ---------- One year ----------
 def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
     n_ac, n_dc, kwp, kwh = design
-    algo, slope = cfg["algo"], cfg.get("slope", SLOPE)
+    algo, slope = cfg["algo"], cfg.get("slope", SLOPE)       # slope = how customers really respond
+    belief = cfg.get("belief_slope", slope)                   # what the price controller assumes
+    DAYS = w["pv1"].shape[0]                                  # a whole year, or a block of days
+    months = w.get("months", MONTH_OF_DAY)
     grid_kw = cfg.get("grid_kw", 45.0)
     rules = cfg.get("rules", {"bingo", "maccready", "triangle"})
     export = 0.0 if cfg.get("export0") else cfg.get("export", EXPORT)
@@ -189,7 +212,7 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
     auto = cfg.get("auto_share", 0.4)           # share of public energy from autos
     patience = cfg.get("patience", PATIENCE)
     floor = 0.2 * kwh if "bingo" in rules else 0.0
-    clear = MONTH_YIELD[MONTH_OF_DAY] * 1.2 * kwp * cfg.get("pv_derate", 1.0)
+    clear = w.get("my", MONTH_YIELD)[months] * 1.2 * kwp * cfg.get("pv_derate", 1.0)
     score = np.ones(DAYS)
     if "orders" in rules and kwh:
         # Dimension-decomposition reserve: decompose tomorrow's forecast (x = 1 + forecast/clear sky).
@@ -200,7 +223,8 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
     p_bess = 0.5 * kwh
     pv = w["pv1"] * kwp * cfg.get("pv_derate", 1.0)
     base = w["base"]
-    expected = {c: base[c].mean(0) for c in ("flex", "pub")}
+    expected = cfg.get("expected") or {c: base[c].mean(0) for c in ("flex", "pub")}
+    log = {k: np.zeros((DAYS, STEPS)) for k in ("arr_flex", "arr_pub", "p_flex", "p_pub")} if cfg.get("log") else None
 
     soc = np.full(DAYS, floor + 0.3 * (kwh - floor))
     q = {c: np.zeros(DAYS) for c in ("reg", "flex", "pub2", "pub3")}
@@ -213,6 +237,14 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
     ac_cap_h = n_ac * UTIL * DT                 # socket-hours per step
     cap_e = ac_cap_h * p2w + n_dc * DC_KW * DT
     trace = []
+    menu = np.arange(8, cfg.get("price_max", 15) + 1)          # ₹/kWh menu for dynamic prices
+    # Demand-level belief for the adaptive family. DAC uses Siddu's decay weights c_m^2
+    # (m = 1..4 steps back, Σ c_m^2 = 1) as the memory kernel: 0.75, 0.19, 0.05, 0.01.
+    hist = np.ones((DAYS, 4))
+    seen = np.zeros(DAYS)
+    cum_b, cum_e = np.zeros(DAYS), np.zeros(DAYS)
+    ewma = np.ones(DAYS)
+    kern = ORDER_C ** 2
 
     for j in range(STEPS):
         ok = w["grid_ok"][:, j]
@@ -220,7 +252,16 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
         queue_all = q["flex"] + q["pub2"] + q["pub3"]
         ctx = dict(surplus=pv_j - 0.5 * cap_e, sun_frac=np.clip(pv_j / max(cap_e, 1e-6), 0, 1),
                    queue_frac=np.clip(queue_all / max(cap_e, 1e-6), 0, 1), soc_free=soc - floor,
-                   expected=expected, slope=slope)
+                   expected=expected, slope=belief, menu=menu)
+        if algo == "dac":
+            wts = kern[None, :] * (np.arange(4)[None, :] < seen[:, None])
+            ctx["level"] = np.where(seen > 0, (hist * wts).sum(1) / np.maximum(wts.sum(1), 1e-12), 1.0)
+        elif algo == "adaptive":
+            ctx["level"] = np.where(cum_e > 0, cum_b / np.maximum(cum_e, 1e-12), 1.0)
+        elif algo == "ewma":
+            ctx["level"] = ewma
+        elif algo == "oracle":
+            ctx["actual"] = {c: base[c][:, j] for c in ("flex", "pub")}
         price = {}
         for ci, cls in enumerate(("flex", "pub")):
             ctx["queue"] = q["flex"] if cls == "flex" else q["pub2"] + q["pub3"]
@@ -229,12 +270,29 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
         if algo not in ("static", "static_tiered") and "maccready" in rules:
             # MacCready throttle: when the queue outruns supply, raise price to slow arrivals
             press = ctx["queue_frac"] > 0.8
-            price = {c: np.where(press, np.minimum(price[c] + 1.0, 15), price[c]) for c in price}
+            price = {c: np.where(press, np.minimum(price[c] + 1.0, menu[-1]), price[c]) for c in price}
 
+        if np.any(cfg.get("dither", False)):
+            # ±₹1 on alternate steps: neighbouring 15-min slots see almost the same demand
+            # (Shenzhen lag-1 autocorrelation 0.94), so the pair is a natural price experiment
+            nudge = (1.0 if j % 2 == 0 else -1.0) * np.asarray(cfg["dither"], float)   # bool or per-day mask
+            price = {c: np.clip(price[c] + nudge, menu[0], menu[-1]) for c in price}
         arr = {"reg": base["reg"][:, j],
                "flex": base["flex"][:, j] * demand_factor(price["flex"], "flex", slope)}
         pub = base["pub"][:, j] * demand_factor(price["pub"], "pub", slope)
         arr["pub2"], arr["pub3"] = (1 - auto) * pub, auto * pub
+        if log is not None:
+            log["arr_flex"][:, j], log["arr_pub"][:, j] = arr["flex"], pub
+            log["p_flex"][:, j], log["p_pub"][:, j] = price["flex"], price["pub"]
+        # observe: arrivals / price response = demand that came; compare with the average profile
+        b_now = base["flex"][:, j] + base["pub"][:, j]
+        e_now = expected["flex"][j] + expected["pub"][j]
+        if e_now > 1e-9:
+            r_now = b_now / e_now
+            hist = np.concatenate([r_now[:, None], hist[:, :3]], 1)
+            seen = np.minimum(seen + 1, 4)
+            cum_b, cum_e = cum_b + b_now, cum_e + e_now
+            ewma = 0.5 * r_now + 0.5 * ewma
         for c in q:
             q[c] += arr[c]
             tot["wanted"] += arr[c].sum()
@@ -324,6 +382,9 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
                           sum(v[d] for v in want.values()), soc[d], price["pub"][d], price["flex"][d]])
     tot["lost"] += sum(v.sum() for v in q.values())
     tot["trace"] = trace
+    tot["soc_end"] = soc
+    if log is not None:
+        tot["log"] = log
     return tot
 
 
