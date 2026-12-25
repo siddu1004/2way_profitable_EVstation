@@ -1,5 +1,7 @@
 # Minimum-payback EV charging station for Indian conditions
 
+Follow-up: [state-wide Tamil Nadu solar + battery hub, 5 models and 24 stress tests](tn_statewide/README.md).
+
 A screening study. Every input is an assumption until it is replaced with measured data (see [What to measure next](#what-to-measure-next)).
 
 ## The question
