@@ -15,7 +15,7 @@ A screening study for a roadside or perimeter micro-hub that serves electric two
 
 - **One year at 15-minute steps.** All 365 days are simulated side by side, with sun, demand and outages random but repeatable.
 - **Sun.** State average 4.25 kWh/kWp/day: Chennai about 4.3, Coimbatore 4.2, Madurai 4.4, Trichy 4.3. The monthly shape dips to about 3.1 in November, and the day-to-day spread is wider in monsoon months.
-- **Grid.** TNERC EV time-of-day tariff: ₹6.50 from 09:00 to 16:00, ₹9.75 from 06:00 to 09:00 and 18:00 to 22:00, and ₹8.10 otherwise. On top of that, 5% electricity tax, a fixed charge of ₹55/kW/month on sanctioned load, and ₹3.30/kWh credit for exported solar.
+- **Grid.** TNERC EV time-of-day tariff (Tariff Order No. 6 of 2025, effective 1 July 2025; LT-VII / HT-V EV categories): ₹6.50 from 09:00 to 16:00, ₹9.75 from 06:00 to 09:00 and 18:00 to 22:00, and ₹8.10 otherwise. On top of that, 5% electricity tax, a fixed charge of ₹55/kW/month on sanctioned load, and ₹3.30/kWh credit for exported solar.
 - **Customers.** At the reference price:
   - commuters 30 kWh/day on 260 days, paying ₹6;
   - flexible day users 60 kWh/day on 340 days, willing at ₹9.50;
@@ -222,19 +222,128 @@ Paying public riders carry the station; commuters fill the sockets but not the p
 
 **Chart convention.** In every chart, inputs (designs, scenarios, factors, time) are on x and outputs (payback, cash, service) are on y. Long category lists use wide layouts.
 
+## Real data, sizing algorithms and the dynamic layer (25 Dec 2026)
+
+### What real data we found ([real_data.py](real_data.py), [data/calibration.json](data/calibration.json))
+
+| Input | Assumed | Real | Source |
+|---|---|---|---|
+| EV tariff | 6.50 / 8.10 / 9.75 | **Same** | TNERC Tariff Order No. 6 of 2025 |
+| Solar yield | 1,497 kWh/kWp/yr | **1,557** (Chennai, Coimbatore, Madurai, Trichy mean) | NASA POWER irradiance × 0.77 PR × 1.03 tilt |
+| Price response | 8% demand lost per ₹ | **3.5% per ₹** (elasticity -0.40, 95% CI -0.64 to -0.21) | 18,061 Shenzhen chargers, 30 days at 5 min, 57 zones on time-of-use prices; two-way fixed effects, zone bootstrap |
+| Day-to-day demand spread | σ 0.25 | **0.20** per site | Shenzhen |
+| Within-day noise | none | **σ 0.30 per 15 min, lag-1 correlation 0.94** | Shenzhen |
+| When people charge | evening peak, nothing at night | **43% of energy 23:00–07:00**, flat | Shenzhen (fleet-heavy; TN 2W/3W may differ) |
+| Walk-in price | about ₹13 | **TN median ₹20 (AC ₹19.5, DC ₹21)**, P10–P90 ₹14–26 | 2,631 TN stations, 889 with prices (India EV Charging Dataset) |
+
+![R1](charts/R1_hourly_profile.png)
+![R2](charts/R2_solar_by_city.png)
+![R3](charts/R3_tn_prices.png)
+
+**What it changes.** Real customers are less put off by price, the sun is slightly better, and the
+market price is far above ours. Rerunning the whole foundation (680 kits, 300 random years each):
+
+| World | Decay winner | Median discounted payback | P(≤ 7 y) | Stress pass |
+|---|---|---|---|---|
+| Assumed | 10 sockets, 10 kWp, 10 kWh, 15 kW | 6.9 y | 53% | 18/24 |
+| Real sun + real price response | 12 sockets, 10 kWp, 10 kWh, 15 kW | 5.2 y | 90% | 19/24 |
+| …plus prices allowed up to ₹20 (TN AC median) | 10 sockets, 5 kWp, 10 kWh, 15 kW | 3.4 y | 100% | 18/24 |
+
+![R4](charts/R4_worlds.png)
+
+`FOUNDATION_MODE=calibrated python foundation.py` and `FOUNDATION_MODE=market python foundation.py`
+reproduce rows 2 and 3. The kit barely moves (10–12 sockets, 10 kWh, 15 kW): the design is stable,
+and the money question is mostly a pricing question.
+
+### Which algorithm should fix the hardware ([sizing_algorithms.py](sizing_algorithms.py))
+
+Same objective for every method: Siddu's decay fragility plus a penalty if the median discounted
+payback across random years goes past 7 years. Fine grid: 292,144 kits (6–24 sockets, 0–30 kWp and
+0–30 kWh in steps of 1, eight sanction levels). Each search got 200 kit evaluations and 3 seeds.
+Then each method's kit got the full test: 300 random years and 24 stress tests.
+
+| Method | Kit (sockets / kWp / kWh, kW) | Capex | Median payback | P(≤ 7 y) | Stress | Seeds' best scores |
+|---|---|---|---|---|---|---|
+| Genetic algorithm | 10 / 4 / 0, 12.5 kW | ₹5.6 L | 4.9 y | 86% | 18/24 | 0.156, 0.156, 0.153 |
+| Particle swarm | 10 / 0 / 0, 12.5 kW | ₹4.0 L | 4.7 y | 79% | 18/24 | 0.156, 0.164, 0.152 |
+| Random search | 10 / 4 / 0, 15 kW | ₹5.6 L | 4.9 y | 84% | 18/24 | 0.155, 0.181, 0.181 |
+| Simulated annealing | 11 / 10 / 0, 10 kW | ₹8.2 L | 5.2 y | 89% | 18/24 | 0.176, 0.164, 0.185 |
+| Exhaustive coarse grid (foundation) | 10 / 10 / 10, 15 kW | ₹10.8 L | 6.95 y | 53% | 18/24 | 0.258 |
+| **Deterministic MILP** (textbook: max average profit, fixed ₹13) | 17 / 30 / 0, 30 kW | ₹17.3 L | **7.35 y** | **38%** | 21/24 | 0.948 |
+
+![S1](charts/S1_search_convergence.png)
+![S2](charts/S2_methods_payback.png)
+
+1. **The genetic algorithm is the most reliable search:** all 3 seeds land within 2% of each other.
+   Particle swarm finds the single best score but scatters, and needed a "turbulence" kick to keep
+   exploring once the swarm collapsed. Simulated annealing is weakest at this budget.
+2. **The textbook MILP fails the 7-year rule.** It builds big for average-year profit
+   (17 sockets, 30 kWp) and gets back its money within 7 years in only 38% of random years. It does
+   pass more stress tests (21/24), because a big station has spare capacity. That trade-off is
+   the paper's comparison: a profit-maximiser builds a fortress, while a robust-payback search
+   builds a small hut that is paid off sooner.
+3. **On the fine grid, every search drops the battery**, which the coarse grid could not do (its
+   smallest battery was 10 kWh). Without the battery, payback falls by about 2 years (4.9 vs 6.95 y).
+   What the battery buys is service during outages: 84% vs 78% served with a 2-hour evening outage
+   every day. Both kits fail the outage tests either way. Whether 6 points of outage service is
+   worth about 2 years of payback is a decision for the team and Anu sir, not something the
+   algorithm can make.
+
+### Dynamic layer: what to do after the hardware is fixed ([dynamic_layer.py](dynamic_layer.py))
+
+With the kit fixed (10 sockets, 10 kWp, 10 kWh, 15 kW), the only levers left are price and
+battery reserve. Two questions, using the real within-day noise from Shenzhen:
+
+**1. Does forecasting today's demand help pricing? No.** Average-profile lookup, cumulative,
+EWMA, the DAC kernel and even a perfect oracle all earn within ₹400 a year of each other
+(₹3.09 lakh). With a 15-kW sanction the station is rarely short of grid power, so knowing
+demand a few minutes early changes little. This is an honest null result.
+
+**2. Learning how customers respond to price (new: DAC-L).** The designer assumed customers lose
+8% of demand per ₹; Shenzhen says 3.5%. DAC-L nudges price ±₹1 on alternating 15-minute slots.
+Neighbouring slots see almost the same demand (correlation 0.94), so each pair is a free price
+experiment. DAC-L estimates the price response each week and blends its last 4 weekly estimates
+with Siddu's decay weights c_m² = 0.75, 0.19, 0.05, 0.01.
+
+| Truth (per ₹) | Price cap | Fixed controller (assumes 0.08) | Told the truth | DAC-L | Gap closed |
+|---|---|---|---|---|---|
+| 0.018 | ₹20 | ₹4.43 L/yr | ₹4.90 L | ₹4.80 L | 80% |
+| 0.035 (Shenzhen) | ₹20 | ₹3.98 L | ₹4.32 L | ₹4.30 L | 94% |
+| 0.055 | ₹20 | ₹3.42 L | ₹3.51 L | ₹3.51 L | 100% |
+| any | ₹15 | prices stay at the cap; learning costs about ₹3k/yr in nudges | | | — |
+
+**When customers change mid-year** (for example, a rival opens and customers become more price-sensitive):
+
+| Change at week 26 | Fixed | Running-mean learner | **DAC-L** | Told the truth |
+|---|---|---|---|---|
+| 0.035 → 0.08 | ₹3.36 L | ₹3.30 L | **₹3.50 L** | ₹3.53 L |
+| 0.08 → 0.035 | ₹3.37 L | ₹3.44 L | **₹3.53 L** | ₹3.54 L |
+
+![D2](charts/D2_learning_cap20.png)
+![D4](charts/D4_drift.png)
+
+When customers stay the same, equal weighting and decay weighting tie, as expected. When customers
+change, the decay kernel's short memory catches up within about 2 weeks, while the equal-weight
+average is still half-way by year end. In the first row it does worse than not learning at all.
+This is the novelty claim for the dynamic layer: **the decay series is the right forgetting rule
+when the world drifts**, and it is worth about ₹20,000 a year on one small hub. It only matters if
+we are allowed to price above ₹15. TN stations already charge ₹14–26.
+
 ## Inputs to verify
 
-- **TNERC.** Confirm the EV ToD rates, fixed charge, electricity tax and the net-metering cap in the current tariff order.
-- **Sun.** State-average monthly yields (PVGIS or NIWE data for the four cities).
+- **TNERC.** Rates confirmed against Order No. 6 of 2025. Still to confirm: the ₹55/kW fixed charge (HT-V is ₹304/kVA/month), electricity tax and the net-metering cap.
+- **Sun.** Done with NASA POWER for four cities. A PVGIS or NIWE hourly check is still worth doing when PVGIS is back online.
 - **Real two-wheeler charger draw.** It decides how many sockets are needed.
 - **Demand and willingness to pay.** Count arrivals by hour at a candidate site for four weeks, and survey prices.
 - **Costs.** Get quotes for sockets, solar per kWp and LFP per kWh. Check the TN EV Policy 2023 subsidy (25%) and the swap-kiosk lease (₹4,000/month). The subsidy is not counted anywhere; the lease is counted only in M5.
 
 ## Limitations
 
-- Demand is synthetic, and it is the same each year apart from 0.5% a year degradation. There is no growth path.
+- Demand shape, noise and price response come from Shenzhen, not Tamil Nadu; there are no TN arrival counts yet.
+- Demand is otherwise synthetic, and it is the same each year apart from 0.5% a year degradation. There is no growth path.
 - Arrivals are modelled as a flow of energy, not as individual vehicles.
-- The bandit trains offline. A live one would lose money while it learns.
+- The bandit trains offline. DAC-L learns live, but only the price response, not the demand level.
+- The fine-grid searches used 20 random years per kit (300 for the finalists); seeds differ by up to 0.03 in score.
 - Grid outage patterns are assumed, not taken from TANGEDCO logs.
 - Land rent, staff and security are not included.
 
@@ -246,5 +355,11 @@ python tn_station.py     # about 30 s on 4 cores; writes results/tn_results.json
 python make_charts.py    # writes charts/
 python foundation.py     # about 3 min on 4 cores; writes results/foundation.json
 python foundation_charts.py
+python real_data.py      # downloads NASA POWER, ST-EVCDP and the India station list into data/raw/
+FOUNDATION_MODE=calibrated python foundation.py
+FOUNDATION_MODE=market python foundation.py
+python sizing_algorithms.py # about 45 min on 4 cores; GA / PSO / SA / random / MILP
+python dynamic_layer.py     # about 5 min; online price-response learning
+python new_charts.py        # R1-R4, S1-S2, D1-D3
 python conference_check.py  # reviewer-style checks; writes results/conference_check.json
 ```

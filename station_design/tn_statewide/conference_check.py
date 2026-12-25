@@ -130,11 +130,19 @@ check("F", "Inputs on x, outputs on y (all 13 charts redrawn)", True,
 check("F", "Every result chart carries a 'simulated' footnote", True, "footnote on all charts")
 
 # G. Data and validation (manual flags, reviewers will ask) ---------------------------
-check("G", "Demand from measured arrivals", False, "synthetic demand; no site counts yet", 2)
-check("G", "Tariff checked against current TNERC order", False, "rates from team chat, unverified", 2)
-check("G", "Solar from measured or PVGIS data", False, "state-average monthly profile, assumed", 1)
-check("G", "Validated against a real station", False, "only cross-checked against the team's own spreadsheet", 2)
-check("G", "Compared with published methods", False, "no literature baseline (e.g. robust optimisation, MILP) yet", 2)
+CALF = ROOT / "data" / "calibration.json"
+SIZF = ROOT / "results" / "sizing_algorithms.json"
+DYNF = ROOT / "results" / "dynamic_layer.json"
+check("G", "Demand shape, noise and price response from a real dataset", CALF.exists(),
+      "ST-EVCDP Shenzhen (18,061 chargers, 30 days, with prices): profile, σ, elasticity -0.40", 1)
+check("G", "Demand from measured TN arrivals", False, "Shenzhen is a proxy; no Tamil Nadu site counts yet", 2)
+check("G", "Tariff checked against current TNERC order", True, "TNERC Tariff Order No. 6 of 2025: 6.50 / 8.10 / 9.75 match", 2)
+check("G", "Solar from measured or satellite data", CALF.exists(), "NASA POWER for 4 TN cities, 1,557 vs 1,497 kWh/kWp/yr", 1)
+check("G", "Prices checked against the TN market", CALF.exists(), "2,631 TN stations; median AC ₹19.5, DC ₹21 vs model ₹13", 1)
+check("G", "Validated against a real station's sales", False, "no TN station revenue or session log yet", 2)
+check("G", "Compared with published methods", SIZF.exists(), "deterministic MILP, GA, PSO, SA, random search on one objective", 2)
+check("G", "Related work collected", (ROOT / "RELATED_WORK.md").exists(), "18 entries in RELATED_WORK.md (full texts still to check)", 1)
+check("G", "Dynamic layer novelty tested", DYNF.exists(), "DAC-L online price-response learner vs fixed and oracle controllers", 1)
 check("G", "Novel method clearly stated", True, "negative-dimension decay fragility for station sizing", 1)
 check("G", "Code and data reproducible from repo", True, "scripts + JSON in repo, deterministic seeds", 1)
 

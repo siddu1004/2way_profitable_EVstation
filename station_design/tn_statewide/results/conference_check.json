@@ -137,7 +137,7 @@
    "group": "F",
    "name": "All charts at ≥300 dpi",
    "ok": true,
-   "evidence": "13 charts; low: none",
+   "evidence": "23 charts; low: none",
    "weight": 1
   },
   {
@@ -156,38 +156,66 @@
   },
   {
    "group": "G",
-   "name": "Demand from measured arrivals",
+   "name": "Demand shape, noise and price response from a real dataset",
+   "ok": true,
+   "evidence": "ST-EVCDP Shenzhen (18,061 chargers, 30 days, with prices): profile, σ, elasticity -0.40",
+   "weight": 1
+  },
+  {
+   "group": "G",
+   "name": "Demand from measured TN arrivals",
    "ok": false,
-   "evidence": "synthetic demand; no site counts yet",
+   "evidence": "Shenzhen is a proxy; no Tamil Nadu site counts yet",
    "weight": 2
   },
   {
    "group": "G",
    "name": "Tariff checked against current TNERC order",
-   "ok": false,
-   "evidence": "rates from team chat, unverified",
+   "ok": true,
+   "evidence": "TNERC Tariff Order No. 6 of 2025: 6.50 / 8.10 / 9.75 match",
    "weight": 2
   },
   {
    "group": "G",
-   "name": "Solar from measured or PVGIS data",
-   "ok": false,
-   "evidence": "state-average monthly profile, assumed",
+   "name": "Solar from measured or satellite data",
+   "ok": true,
+   "evidence": "NASA POWER for 4 TN cities, 1,557 vs 1,497 kWh/kWp/yr",
    "weight": 1
   },
   {
    "group": "G",
-   "name": "Validated against a real station",
+   "name": "Prices checked against the TN market",
+   "ok": true,
+   "evidence": "2,631 TN stations; median AC ₹19.5, DC ₹21 vs model ₹13",
+   "weight": 1
+  },
+  {
+   "group": "G",
+   "name": "Validated against a real station's sales",
    "ok": false,
-   "evidence": "only cross-checked against the team's own spreadsheet",
+   "evidence": "no TN station revenue or session log yet",
    "weight": 2
   },
   {
    "group": "G",
    "name": "Compared with published methods",
-   "ok": false,
-   "evidence": "no literature baseline (e.g. robust optimisation, MILP) yet",
+   "ok": true,
+   "evidence": "deterministic MILP, GA, PSO, SA, random search on one objective",
    "weight": 2
+  },
+  {
+   "group": "G",
+   "name": "Related work collected",
+   "ok": true,
+   "evidence": "18 entries in RELATED_WORK.md (full texts still to check)",
+   "weight": 1
+  },
+  {
+   "group": "G",
+   "name": "Dynamic layer novelty tested",
+   "ok": true,
+   "evidence": "DAC-L online price-response learner vs fixed and oracle controllers",
+   "weight": 1
   },
   {
    "group": "G",
@@ -206,7 +234,7 @@
  ],
  "automated_pass": 22,
  "automated_total": 22,
- "data_pass": 2,
- "data_total": 7,
- "weighted_score": 0.7272727272727273
+ "data_pass": 9,
+ "data_total": 11,
+ "weighted_score": 0.8918918918918919
 }
