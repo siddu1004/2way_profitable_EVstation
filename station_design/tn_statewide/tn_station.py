@@ -184,7 +184,10 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
     algo, slope = cfg["algo"], cfg.get("slope", SLOPE)
     grid_kw = cfg.get("grid_kw", 45.0)
     rules = cfg.get("rules", {"bingo", "maccready", "triangle"})
-    export = 0.0 if cfg.get("export0") else EXPORT
+    export = 0.0 if cfg.get("export0") else cfg.get("export", EXPORT)
+    p2w = cfg.get("p2w", P2W)                   # kW a two-wheeler actually draws
+    auto = cfg.get("auto_share", 0.4)           # share of public energy from autos
+    patience = cfg.get("patience", PATIENCE)
     floor = 0.2 * kwh if "bingo" in rules else 0.0
     clear = MONTH_YIELD[MONTH_OF_DAY] * 1.2 * kwp * cfg.get("pv_derate", 1.0)
     score = np.ones(DAYS)
@@ -208,7 +211,7 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
     fc_cum = np.zeros(DAYS)
     evening_need = expected["pub"][T >= 16].sum() * 0.6
     ac_cap_h = n_ac * UTIL * DT                 # socket-hours per step
-    cap_e = ac_cap_h * P2W + n_dc * DC_KW * DT
+    cap_e = ac_cap_h * p2w + n_dc * DC_KW * DT
     trace = []
 
     for j in range(STEPS):
@@ -231,7 +234,7 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
         arr = {"reg": base["reg"][:, j],
                "flex": base["flex"][:, j] * demand_factor(price["flex"], "flex", slope)}
         pub = base["pub"][:, j] * demand_factor(price["pub"], "pub", slope)
-        arr["pub2"], arr["pub3"] = 0.6 * pub, 0.4 * pub
+        arr["pub2"], arr["pub3"] = (1 - auto) * pub, auto * pub
         for c in q:
             q[c] += arr[c]
             tot["wanted"] += arr[c].sum()
@@ -239,13 +242,13 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
 
         # charger limit: socket-hours on AC; autos use DC if present, else AC at 3 kW
         want = {"pub3": np.minimum(q["pub3"], n_dc * DC_KW * DT)}
-        want["reg"] = np.minimum(q["reg"], ac_cap_h * P2W)
-        hours_left = ac_cap_h - want["reg"] / P2W
+        want["reg"] = np.minimum(q["reg"], ac_cap_h * p2w)
+        hours_left = ac_cap_h - want["reg"] / p2w
         e3_ac = np.minimum(q["pub3"] - want["pub3"], hours_left * P3W_AC * 0.5)
         hours_left = hours_left - e3_ac / P3W_AC
         want["pub3"] = want["pub3"] + e3_ac
         two = q["pub2"] + q["flex"]
-        share = np.where(two > 0, np.minimum(1, hours_left * P2W / np.maximum(two, 1e-9)), 0)
+        share = np.where(two > 0, np.minimum(1, hours_left * p2w / np.maximum(two, 1e-9)), 0)
         want["pub2"], want["flex"] = q["pub2"] * share, q["flex"] * share
         load = sum(want.values())
 
@@ -301,7 +304,7 @@ def simulate(design, w, cfg, bandit=None, table=None, trace_day=None):
                 np.add.at(qtab[ci], (s, a), (r - qtab[ci][s, a]) / np.maximum(ntab[ci][s, a], 1))
         # walk-ins leave if kept waiting; commuters leave at 17:30
         for c in ("flex", "pub2", "pub3"):
-            gone = q[c] * (1 - np.exp(-DT / PATIENCE))
+            gone = q[c] * (1 - np.exp(-DT / patience))
             q[c] -= gone
             tot["lost"] += gone.sum()
         if abs(T[j] - 17.5) < 1e-9:
@@ -331,7 +334,8 @@ def stage1(design):
 
 def finance(design, tot, cfg, capex_late=0.0, tot_late=None):
     n_ac, n_dc, kwp, kwh = design
-    capex = (n_ac * C_AC + n_dc * C_DC + kwp * C_PV + kwh * C_BESS + C_FIXED) * cfg.get("capex_x", 1.0)
+    c_bess = cfg.get("c_bess", C_BESS)
+    capex = (n_ac * C_AC + n_dc * C_DC + kwp * C_PV + kwh * c_bess + C_FIXED) * cfg.get("capex_x", 1.0)
     capex -= cfg.get("subsidy", 0.0) * (n_ac * C_AC + n_dc * C_DC + kwp * C_PV)
     grid_kw = cfg.get("grid_kw", 45.0)
     opex = OM * capex + SOFTWARE + FIXED * grid_kw * 12
@@ -344,7 +348,7 @@ def finance(design, tot, cfg, capex_late=0.0, tot_late=None):
         cash[1:] = [m2 * 0.995 ** y - opex2 for y in range(1, YEARS)]
         cash[0] -= capex_late
     if kwh:
-        cash[9] -= 0.5 * kwh * C_BESS          # battery replacement in year 10
+        cash[9] -= 0.5 * kwh * c_bess          # battery replacement in year 10
     disc = cash / (1 + rate) ** np.arange(1, YEARS + 1)
 
     def payback(flows):

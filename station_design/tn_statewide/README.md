@@ -167,6 +167,57 @@ Against a fixed 20% reserve, the decomposition reserve changes yearly cash by �
 | Payback (simulated) | 4.4 y simple, 5.9 y discounted (9%) |
 | If demand is uncertain | Build in stages (M5): 10 sockets, 5 kWp, 15 kWh first (₹10.2 L), and expand when sockets are more than 35% busy |
 
+## Foundation: best kit by the negative-dimension decay formula ([foundation.py](foundation.py))
+
+Asked: decide the best station with our decay formula so the money is back within 7 years, and test it hard before building anything else on it.
+
+**Method.**
+1. **Rank the charging factors.** Each of 13 factors is moved from its low to its high value on the reference kit. The bigger the payback swing, the higher the rank.
+2. **Turn ranks into orders.** Rank 1 becomes order m = 1, and so on. Weights cₘ ∝ (½)ᵐ⁻¹, normalised so Σcₘ² = 1.
+3. **Score each kit.** For factor m, xₘ = 1 + tolerance, where tolerance is the share of the factor's bad range the kit absorbs before payback crosses 7 years (above 1 means it survives the whole range with slack). Fragility F = Σ(cₘ xₘ⁻ᵐ)². F = 1 means it breaks on everything; F near 0 means a safe margin on the factors that matter.
+4. **Keep only kits with money in pocket by 7 years.** 680 kits were tried. 195 pay back within 7 years on the base case; 10 still do across random years (median discounted ≤ 7 and 90th-percentile simple ≤ 7, over 40 random years each). The lowest-F kit among those 10 wins.
+5. **Test the winner hard.** 300 random years with all 13 factors varied together, the 24 stress tests, a resilience curve (8 battery sizes × 4 outage lengths) and 5 vehicle mixes.
+
+**Which factors matter.** Customer numbers come first (m = 1, swing 4.4 y), then capex (3.2 y), price sensitivity (2.8 y) and delivery/public customers (2.5 y). Sun, outages, patience, auto share and the export credit each move payback by under a year. The halving weights mean the top four set almost all of the score.
+
+![Factor orders](charts/F1_factor_orders.png)
+
+**Best model: 10 sockets, 10 kWp, 10 kWh, 15 kW sanction, no DC, lookup pricing. About ₹10.8 lakh; 4.0 y simple and 5.3 y discounted on the base case.** It has the lowest fragility (0.26) and is also the cheapest kit that keeps the 7-year promise. Shortest payback picks 12 sockets on the same kit (F 0.28); highest NPV picks 20 kWp on a 20 kW sanction (F 0.35, money back later).
+
+![Decay selection](charts/F2_decay_selection.png)
+
+**Uncertainty bands.** Over 300 random years, discounted payback is 5.4 / 6.9 / 10.2 years (10th / 50th / 90th percentile). Money is back within 7 years in **97% of years on simple payback, but only 53% at a 9% discount rate**. The chat design (8 sockets + DC, 20 kWp, 25 kWh, 45 kW) has a median of 14 years and never makes 7 discounted.
+
+![Uncertainty bands](charts/F3_uncertainty_bands.png)
+![Winner robustness](charts/F5_winner_robustness.png)
+
+**Price of resilience.** Each 5 kWh of battery adds about 0.7 years of discounted payback. With a 4-hour daily outage it buys roughly 1.2 points of customers served. The 7-year line is crossed between 20 and 25 kWh. Up to 20 kWh is affordable insurance; past 25 kWh the curve turns steep: 35 kWh costs 11 years for under 2 more points. Without outages the battery buys no service at all, only peak-tariff savings.
+
+![Resilience curve](charts/F4_resilience_curve.png)
+
+**Stress tests: 18 of 24 pass.** The failures:
+- Zero solar: 11.6 y discounted.
+- No customers.
+- Three where money is fine but service drops below 85%:
+  - 30% busier: 82% served, payback 4.7 y.
+  - 2–4 h daily outages: 84% served.
+  - Wild demand swings: 78% served.
+
+Adding sockets fixes the service failures. A 12-socket, 15 kWh version passes 19 of 24, but its median discounted payback rises to 7.9 years. So the base kit is right for an unknown site, and sockets should be added when queues show up.
+
+**Which vehicles to target.** All five mixes pay back within 7 years discounted:
+- Delivery two-wheeler hub: 5.3 y.
+- Auto stand: 5.3 y, 95% served.
+- Balanced: 5.2 y.
+- Quiet small town: 6.6 y.
+- Commuter-heavy campus: 7.0 y, because commuters pay the ₹6 rate.
+
+Paying public riders carry the station; commuters fill the sockets but not the pocket.
+
+![Vehicle mixes](charts/F6_vehicle_mixes.png)
+
+**What this foundation says.** "Money back in 7 years" holds as simple payback for almost any year. As discounted payback it is a coin flip, and customer numbers decide which side it lands on. Before building anything bigger, count real arrivals at the site.
+
 ## Inputs to verify
 
 - **TNERC.** Confirm the EV ToD rates, fixed charge, electricity tax and the net-metering cap in the current tariff order.
@@ -189,4 +240,6 @@ Against a fixed 20% reserve, the decomposition reserve changes yearly cash by �
 pip install numpy matplotlib pandas
 python tn_station.py     # about 30 s on 4 cores; writes results/tn_results.json
 python make_charts.py    # writes charts/
+python foundation.py     # about 3 min on 4 cores; writes results/foundation.json
+python foundation_charts.py
 ```
