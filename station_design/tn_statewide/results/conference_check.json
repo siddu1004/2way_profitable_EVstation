@@ -1,0 +1,212 @@
+{
+ "rows": [
+  {
+   "group": "A",
+   "name": "Same seed, same payback",
+   "ok": true,
+   "evidence": "disc 5.25 vs 5.25",
+   "weight": 1
+  },
+  {
+   "group": "A",
+   "name": "Same seed, same Monte Carlo",
+   "ok": true,
+   "evidence": "P50 6.96 twice",
+   "weight": 1
+  },
+  {
+   "group": "A",
+   "name": "Matches stored result",
+   "ok": true,
+   "evidence": "5.25 vs stored 5.25",
+   "weight": 1
+  },
+  {
+   "group": "B",
+   "name": "PV yield in TN range (1,350-1,650 kWh/kWp/yr)",
+   "ok": true,
+   "evidence": "1,497 kWh/kWp/yr",
+   "weight": 1
+  },
+  {
+   "group": "B",
+   "name": "Solar used <= solar generated",
+   "ok": true,
+   "evidence": "12,989 <= 14,971 kWh",
+   "weight": 1
+  },
+  {
+   "group": "B",
+   "name": "Served + lost = wanted",
+   "ok": true,
+   "evidence": "40,373 + 4,006 vs 44,379",
+   "weight": 1
+  },
+  {
+   "group": "B",
+   "name": "Battery cycles before year-10 replacement ≤ 6,000 (LFP rating)",
+   "ok": true,
+   "evidence": "1.23 cycles/day -> 4,485 cycles by year 10 (high daily use, flag in paper)",
+   "weight": 1
+  },
+  {
+   "group": "B",
+   "name": "Energy sold below socket capability",
+   "ok": true,
+   "evidence": "40,373 < 89,352 kWh/yr",
+   "weight": 1
+  },
+  {
+   "group": "B",
+   "name": "Average price within ₹8-15/kWh",
+   "ok": true,
+   "evidence": "₹12.96/kWh",
+   "weight": 1
+  },
+  {
+   "group": "C",
+   "name": "Median payback known to ±0.25 y (95% CI)",
+   "ok": true,
+   "evidence": "P50 6.95 y, CI 6.75-7.06",
+   "weight": 1
+  },
+  {
+   "group": "C",
+   "name": "P(discounted ≤7 y) known to ±6 points",
+   "ok": true,
+   "evidence": "53%, CI 47-59%",
+   "weight": 1
+  },
+  {
+   "group": "C",
+   "name": "Sample size ≥ 300 random years",
+   "ok": true,
+   "evidence": "n = 300",
+   "weight": 1
+  },
+  {
+   "group": "C",
+   "name": "Two halves of the sample agree within 0.4 y",
+   "ok": true,
+   "evidence": "6.95 vs 6.95",
+   "weight": 1
+  },
+  {
+   "group": "D",
+   "name": "Same pick under 4 weight decays",
+   "ok": true,
+   "evidence": "halving (½): same, thirds (⅓): same, two-thirds (⅔): same, uniform (1): same",
+   "weight": 1
+  },
+  {
+   "group": "D",
+   "name": "Same pick when factor ranks are shuffled (≥80% of 200)",
+   "ok": true,
+   "evidence": "163/200 same",
+   "weight": 1
+  },
+  {
+   "group": "D",
+   "name": "Clear winner (fragility gap ≥ 0.01 to runner-up)",
+   "ok": true,
+   "evidence": "gap 0.018",
+   "weight": 1
+  },
+  {
+   "group": "E",
+   "name": "Decay pick not worse than 'shortest base payback'",
+   "ok": true,
+   "evidence": "mean gain +0.05 y (CI -0.01 to +0.11), sooner in 44% of years",
+   "weight": 1
+  },
+  {
+   "group": "E",
+   "name": "Decay pick not worse than 'highest NPV'",
+   "ok": true,
+   "evidence": "mean gain +0.20 y (CI +0.15 to +0.25), sooner in 77% of years",
+   "weight": 1
+  },
+  {
+   "group": "E",
+   "name": "Beats the chat design on every random year",
+   "ok": true,
+   "evidence": "sooner in 100% of years, median 14.0 vs 6.9 y",
+   "weight": 1
+  },
+  {
+   "group": "F",
+   "name": "All charts at ≥300 dpi",
+   "ok": true,
+   "evidence": "13 charts; low: none",
+   "weight": 1
+  },
+  {
+   "group": "F",
+   "name": "Inputs on x, outputs on y (all 13 charts redrawn)",
+   "ok": true,
+   "evidence": "1,3,4,6,7 and F1-F6 flipped; 2,5,F3 already time/size on x",
+   "weight": 1
+  },
+  {
+   "group": "F",
+   "name": "Every result chart carries a 'simulated' footnote",
+   "ok": true,
+   "evidence": "footnote on all charts",
+   "weight": 1
+  },
+  {
+   "group": "G",
+   "name": "Demand from measured arrivals",
+   "ok": false,
+   "evidence": "synthetic demand; no site counts yet",
+   "weight": 2
+  },
+  {
+   "group": "G",
+   "name": "Tariff checked against current TNERC order",
+   "ok": false,
+   "evidence": "rates from team chat, unverified",
+   "weight": 2
+  },
+  {
+   "group": "G",
+   "name": "Solar from measured or PVGIS data",
+   "ok": false,
+   "evidence": "state-average monthly profile, assumed",
+   "weight": 1
+  },
+  {
+   "group": "G",
+   "name": "Validated against a real station",
+   "ok": false,
+   "evidence": "only cross-checked against the team's own spreadsheet",
+   "weight": 2
+  },
+  {
+   "group": "G",
+   "name": "Compared with published methods",
+   "ok": false,
+   "evidence": "no literature baseline (e.g. robust optimisation, MILP) yet",
+   "weight": 2
+  },
+  {
+   "group": "G",
+   "name": "Novel method clearly stated",
+   "ok": true,
+   "evidence": "negative-dimension decay fragility for station sizing",
+   "weight": 1
+  },
+  {
+   "group": "G",
+   "name": "Code and data reproducible from repo",
+   "ok": true,
+   "evidence": "scripts + JSON in repo, deterministic seeds",
+   "weight": 1
+  }
+ ],
+ "automated_pass": 22,
+ "automated_total": 22,
+ "data_pass": 2,
+ "data_total": 7,
+ "weighted_score": 0.7272727272727273
+}

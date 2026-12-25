@@ -218,6 +218,10 @@ Paying public riders carry the station; commuters fill the sockets but not the p
 
 **What this foundation says.** "Money back in 7 years" holds as simple payback for almost any year. As discounted payback it is a coin flip, and customer numbers decide which side it lands on. Before building anything bigger, count real arrivals at the site.
 
+**Conference readiness.** The technical checks pass 22/22: reproducibility, physics, statistics, robustness of the decay pick and fair comparison. Only 2 of 7 data and validation checks pass, because demand, tariff and solar are still assumed. See [CONFERENCE_CHECK.md](CONFERENCE_CHECK.md) for the verdict by venue and the fixes that turn it to accept.
+
+**Chart convention.** In every chart, inputs (designs, scenarios, factors, time) are on x and outputs (payback, cash, service) are on y. Long category lists use wide layouts.
+
 ## Inputs to verify
 
 - **TNERC.** Confirm the EV ToD rates, fixed charge, electricity tax and the net-metering cap in the current tariff order.
@@ -242,4 +246,5 @@ python tn_station.py     # about 30 s on 4 cores; writes results/tn_results.json
 python make_charts.py    # writes charts/
 python foundation.py     # about 3 min on 4 cores; writes results/foundation.json
 python foundation_charts.py
+python conference_check.py  # reviewer-style checks; writes results/conference_check.json
 ```

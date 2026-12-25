@@ -92,7 +92,8 @@ def adverse(kit, kw):
 
 def monte_carlo(kit, kw, n, seed0=1000):
     rng = np.random.default_rng(seed0)
-    rows = [one(kit, kw, random_settings(rng), seed=seed0 + i) for i in range(n)]
+    draws = [random_settings(rng) for _ in range(n)]
+    rows = [one(kit, kw, st, seed=seed0 + i) for i, st in enumerate(draws)]
     d = np.array([pb(r["disc"]) for r in rows])
     s = np.array([pb(r["simple"]) for r in rows])
     cash = np.array([r["cash_cum"] for r in rows])
@@ -101,7 +102,8 @@ def monte_carlo(kit, kw, n, seed0=1000):
                 p_disc_7=float((d <= TARGET).mean()), p_simple_7=float((s <= TARGET).mean()),
                 served_p10=float(np.percentile([r["served"] for r in rows], 10)),
                 fan={str(q): np.percentile(cash, q, axis=0).round().tolist() for q in (10, 50, 90)},
-                disc_all=d.round(2).tolist())
+                disc_all=d.round(2).tolist(), simple_all=s.round(2).tolist(),
+                inputs_all={k: [round(st[k], 3) for st in draws] for k in draws[0]})
 
 
 def tolerance(base, worst):
@@ -205,7 +207,7 @@ def main():
                n_candidates=len(CANDIDATES), n_screened=len(screened),
                n_in_pocket=sum(r["in_pocket"] for r in screened),
                screened=[{k: v for k, v in r.items() if k != "mc"}
-                         | {"mc": {k: v for k, v in r["mc"].items() if k not in ("fan", "disc_all")}}
+                         | {"mc": {k: v for k, v in r["mc"].items() if k not in ("fan", "disc_all", "simple_all", "inputs_all")}}
                          for r in screened],
                winner={k: v for k, v in win.items() if k != "mc"},
                rivals={k: dict(kit=r["kit"], kw=r["kw"], base=r["base"], capex=r["capex"], npv=r["npv"],
