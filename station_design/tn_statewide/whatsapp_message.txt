@@ -1,0 +1,25 @@
+*TN state-wide EV hub: test results* (simulated, assumed prices)
+
+*What we tested*
+• Whole-TN average sun (4.25 kWh/kWp/day) + TNERC ToD tariff (₹6.50 / ₹8.10 / ₹9.75)
+• 7 pricing algorithms, incl. lookup table, bandit and Siddu's dimension decomposition formula
+• 5 models: dynamic, static, busy + weak grid, uncertain customers, robust staged
+• 24 stress tests: monsoon, gloomy days, zero solar, outages, weak grid, half / no customers, battery failure…
+
+*Results*
+1️⃣ Lookup-table pricing wins: 6.4 y vs 7.6 y for fixed ₹13 (graph 1)
+2️⃣ Battery = insurance, not profit. 15 kWh keeps 91% of customers charging in daily outages; 50 kWh never pays back (graph 2)
+3️⃣ Best models (M1 dynamic, M3 busy, M5 staged) pass 19/24 tests (graph 4)
+4️⃣ The 5 failures are demand vanishing or panels dead all year. No hardware fixes these → need fleet contracts + staged build
+5️⃣ The WhatsApp design (8 sockets + DC + 20 kWp + 25 kWh) passes only 2/24. A bike draws ~1.2 kW, not 3.3, so 8 sockets sell 39k kWh, not 67k (graph 6)
+6️⃣ Dimension decomposition sets the battery reserve from tomorrow's forecast. It works, but the money effect is small (±₹700/yr) (graph 7)
+
+*Recommended station*
+• 12 smart AC sockets (3.3 kW, load-managed), no DC at start
+• 15 kWp solar + 15 kWh LFP battery
+• 20 kW sanctioned load (saves ₹16.5k/yr fixed charge)
+• Lookup-table dynamic pricing: commuters ₹6, others ₹8–15
+• Capex ≈ ₹14.6 L → *4.4 y simple / 5.9 y discounted payback*
+• Uncertain site → staged build: start at ₹10.2 L, expand when sockets are >35% busy
+
+*Before we proceed:* verify TNERC rates, measure real demand at one site, get quotes for panels, battery and sockets.
